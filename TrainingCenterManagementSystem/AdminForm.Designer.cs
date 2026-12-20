@@ -1,6 +1,6 @@
 ﻿namespace TrainingCenterManagementSystem
 {
-    partial class Admin
+    partial class adminForm
     {
         /// <summary>
         /// Required designer variable.
@@ -89,7 +89,7 @@
             AdminTabControl.Location = new Point(0, 50);
             AdminTabControl.Name = "AdminTabControl";
             AdminTabControl.SelectedIndex = 0;
-            AdminTabControl.Size = new Size(851, 402);
+            AdminTabControl.Size = new Size(901, 438);
             AdminTabControl.TabIndex = 2;
             // 
             // manageSecretary
@@ -98,7 +98,7 @@
             manageSecretary.Location = new Point(4, 29);
             manageSecretary.Name = "manageSecretary";
             manageSecretary.Padding = new Padding(3);
-            manageSecretary.Size = new Size(843, 369);
+            manageSecretary.Size = new Size(893, 405);
             manageSecretary.TabIndex = 3;
             manageSecretary.Text = "Secretaries";
             manageSecretary.UseVisualStyleBackColor = true;
@@ -118,7 +118,7 @@
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.RowStyles.Add(new RowStyle());
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel3.Size = new Size(837, 363);
+            tableLayoutPanel3.Size = new Size(887, 399);
             tableLayoutPanel3.TabIndex = 7;
             // 
             // flowLayoutPanel3
@@ -131,7 +131,7 @@
             flowLayoutPanel3.Controls.Add(displaySecretaryAccountsBtn);
             flowLayoutPanel3.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel3.Location = new Point(284, 90);
+            flowLayoutPanel3.Location = new Point(309, 108);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
             flowLayoutPanel3.Size = new Size(268, 183);
             flowLayoutPanel3.TabIndex = 6;
@@ -473,8 +473,9 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(851, 50);
+            panel1.Size = new Size(901, 50);
             panel1.TabIndex = 3;
+            panel1.Paint += this.panel1_Paint;
             // 
             // adminDashBoardLabel
             // 
@@ -492,22 +493,23 @@
             // 
             logoutBtn.Anchor = AnchorStyles.Right;
             logoutBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            logoutBtn.Location = new Point(739, 12);
+            logoutBtn.Location = new Point(789, 12);
             logoutBtn.Name = "logoutBtn";
             logoutBtn.Size = new Size(100, 35);
             logoutBtn.TabIndex = 7;
             logoutBtn.Text = "Logout";
             logoutBtn.UseVisualStyleBackColor = true;
             // 
-            // Admin
+            // adminForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(851, 452);
+            ClientSize = new Size(901, 488);
             Controls.Add(AdminTabControl);
             Controls.Add(panel1);
-            Name = "Admin";
+            Name = "adminForm";
             Text = "Admin";
+            Load += this.adminForm_Load;
             AdminTabControl.ResumeLayout(false);
             manageSecretary.ResumeLayout(false);
             tableLayoutPanel3.ResumeLayout(false);
