@@ -60,8 +60,8 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             panel1 = new Panel();
-            logoutBtn = new Button();
             adminDashBoardLabel = new Label();
+            logoutBtn = new Button();
             AdminTabControl.SuspendLayout();
             manageSecretary.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -105,20 +105,20 @@
             // 
             // tableLayoutPanel3
             // 
-            tableLayoutPanel3.Anchor = AnchorStyles.Bottom;
             tableLayoutPanel3.ColumnCount = 3;
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.Controls.Add(flowLayoutPanel3, 1, 1);
+            tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel3.Location = new Point(8, -61);
+            tableLayoutPanel3.Location = new Point(3, 3);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 3;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.RowStyles.Add(new RowStyle());
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel3.Size = new Size(843, 419);
+            tableLayoutPanel3.Size = new Size(837, 363);
             tableLayoutPanel3.TabIndex = 7;
             // 
             // flowLayoutPanel3
@@ -131,7 +131,7 @@
             flowLayoutPanel3.Controls.Add(displaySecretaryAccountsBtn);
             flowLayoutPanel3.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel3.Location = new Point(287, 118);
+            flowLayoutPanel3.Location = new Point(284, 90);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
             flowLayoutPanel3.Size = new Size(268, 183);
             flowLayoutPanel3.TabIndex = 6;
@@ -180,20 +180,20 @@
             // 
             // tableLayoutPanel2
             // 
-            tableLayoutPanel2.Anchor = AnchorStyles.Bottom;
             tableLayoutPanel2.ColumnCount = 3;
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel2.Controls.Add(flowLayoutPanel2, 1, 1);
+            tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel2.Location = new Point(8, -42);
+            tableLayoutPanel2.Location = new Point(3, 3);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle());
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel2.Size = new Size(843, 419);
+            tableLayoutPanel2.Size = new Size(837, 363);
             tableLayoutPanel2.TabIndex = 6;
             // 
             // flowLayoutPanel2
@@ -208,7 +208,7 @@
             flowLayoutPanel2.Controls.Add(displayTrainerCoursesBtn);
             flowLayoutPanel2.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel2.Location = new Point(287, 57);
+            flowLayoutPanel2.Location = new Point(284, 29);
             flowLayoutPanel2.Name = "flowLayoutPanel2";
             flowLayoutPanel2.Size = new Size(268, 305);
             flowLayoutPanel2.TabIndex = 6;
@@ -276,20 +276,20 @@
             // 
             // tableLayoutPanel4
             // 
-            tableLayoutPanel4.Anchor = AnchorStyles.Bottom;
             tableLayoutPanel4.ColumnCount = 3;
             tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel4.Controls.Add(flowLayoutPanel4, 1, 1);
+            tableLayoutPanel4.Dock = DockStyle.Fill;
             tableLayoutPanel4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel4.Location = new Point(8, -42);
+            tableLayoutPanel4.Location = new Point(0, 0);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RowCount = 3;
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle());
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel4.Size = new Size(843, 419);
+            tableLayoutPanel4.Size = new Size(843, 369);
             tableLayoutPanel4.TabIndex = 7;
             // 
             // flowLayoutPanel4
@@ -304,7 +304,7 @@
             flowLayoutPanel4.Controls.Add(displayCourses);
             flowLayoutPanel4.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel4.Location = new Point(287, 57);
+            flowLayoutPanel4.Location = new Point(287, 32);
             flowLayoutPanel4.Name = "flowLayoutPanel4";
             flowLayoutPanel4.Size = new Size(268, 305);
             flowLayoutPanel4.TabIndex = 6;
@@ -373,25 +373,25 @@
             // 
             // tableLayoutPanel5
             // 
-            tableLayoutPanel5.Anchor = AnchorStyles.Bottom;
             tableLayoutPanel5.ColumnCount = 3;
             tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel5.Controls.Add(flowLayoutPanel5, 1, 1);
+            tableLayoutPanel5.Dock = DockStyle.Fill;
             tableLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel5.Location = new Point(8, -42);
+            tableLayoutPanel5.Location = new Point(3, 3);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 3;
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel5.RowStyles.Add(new RowStyle());
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel5.Size = new Size(843, 419);
+            tableLayoutPanel5.Size = new Size(837, 363);
             tableLayoutPanel5.TabIndex = 8;
             // 
             // flowLayoutPanel5
             // 
-            flowLayoutPanel5.Anchor = AnchorStyles.None;
+            flowLayoutPanel5.Anchor = AnchorStyles.Top;
             flowLayoutPanel5.AutoSize = true;
             flowLayoutPanel5.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             flowLayoutPanel5.Controls.Add(traineesPerCourseBtn);
@@ -399,7 +399,7 @@
             flowLayoutPanel5.Controls.Add(mostPopularCourseBtn);
             flowLayoutPanel5.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel5.Location = new Point(287, 118);
+            flowLayoutPanel5.Location = new Point(284, 90);
             flowLayoutPanel5.Name = "flowLayoutPanel5";
             flowLayoutPanel5.Size = new Size(268, 183);
             flowLayoutPanel5.TabIndex = 6;
@@ -476,17 +476,6 @@
             panel1.Size = new Size(851, 50);
             panel1.TabIndex = 3;
             // 
-            // logoutBtn
-            // 
-            logoutBtn.Anchor = AnchorStyles.Right;
-            logoutBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            logoutBtn.Location = new Point(739, 12);
-            logoutBtn.Name = "logoutBtn";
-            logoutBtn.Size = new Size(100, 35);
-            logoutBtn.TabIndex = 7;
-            logoutBtn.Text = "Logout";
-            logoutBtn.UseVisualStyleBackColor = true;
-            // 
             // adminDashBoardLabel
             // 
             adminDashBoardLabel.Anchor = AnchorStyles.Left;
@@ -498,6 +487,17 @@
             adminDashBoardLabel.Text = "Admin Dashboard";
             adminDashBoardLabel.TextAlign = ContentAlignment.MiddleLeft;
             adminDashBoardLabel.Click += adminDashBoardLabel_Click;
+            // 
+            // logoutBtn
+            // 
+            logoutBtn.Anchor = AnchorStyles.Right;
+            logoutBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            logoutBtn.Location = new Point(739, 12);
+            logoutBtn.Name = "logoutBtn";
+            logoutBtn.Size = new Size(100, 35);
+            logoutBtn.TabIndex = 7;
+            logoutBtn.Text = "Logout";
+            logoutBtn.UseVisualStyleBackColor = true;
             // 
             // Admin
             // 
