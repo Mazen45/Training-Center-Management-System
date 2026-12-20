@@ -24,5 +24,10 @@ namespace TrainingCenterManagementSystem
         {
 
         }
+
+        private void adminDashBoardLabel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

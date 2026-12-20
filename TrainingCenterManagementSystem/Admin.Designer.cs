@@ -33,26 +33,35 @@
             tableLayoutPanel3 = new TableLayoutPanel();
             flowLayoutPanel3 = new FlowLayoutPanel();
             createSecretaryBtn = new Button();
-            button8 = new Button();
+            updateSecretaryBtn = new Button();
+            displaySecretaryAccountsBtn = new Button();
             manageTrainers = new TabPage();
             tableLayoutPanel2 = new TableLayoutPanel();
             flowLayoutPanel2 = new FlowLayoutPanel();
             addTrainerBtn = new Button();
             updateTrainerBtn = new Button();
             deleteTrainerBtn = new Button();
-            button4 = new Button();
+            searchForATrainerBtn = new Button();
+            displayTrainerCoursesBtn = new Button();
             manageCourses = new TabPage();
             tableLayoutPanel4 = new TableLayoutPanel();
             flowLayoutPanel4 = new FlowLayoutPanel();
-            button3 = new Button();
-            button9 = new Button();
-            button10 = new Button();
-            button11 = new Button();
+            addCourseBtn = new Button();
+            updateCourseBtn = new Button();
+            deleteCourseBtn = new Button();
+            searchCourseBtn = new Button();
+            displayCourses = new Button();
+            reportsTab = new TabPage();
+            tableLayoutPanel5 = new TableLayoutPanel();
+            flowLayoutPanel5 = new FlowLayoutPanel();
+            traineesPerCourseBtn = new Button();
+            paymentsPerCourseBtn = new Button();
+            mostPopularCourseBtn = new Button();
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            panel1 = new Panel();
             logoutBtn = new Button();
-            button1 = new Button();
-            button2 = new Button();
+            adminDashBoardLabel = new Label();
             AdminTabControl.SuspendLayout();
             manageSecretary.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -63,7 +72,11 @@
             manageCourses.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
             flowLayoutPanel4.SuspendLayout();
+            reportsTab.SuspendLayout();
+            tableLayoutPanel5.SuspendLayout();
+            flowLayoutPanel5.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // AdminTabControl
@@ -71,11 +84,12 @@
             AdminTabControl.Controls.Add(manageSecretary);
             AdminTabControl.Controls.Add(manageTrainers);
             AdminTabControl.Controls.Add(manageCourses);
+            AdminTabControl.Controls.Add(reportsTab);
             AdminTabControl.Dock = DockStyle.Fill;
-            AdminTabControl.Location = new Point(0, 0);
+            AdminTabControl.Location = new Point(0, 50);
             AdminTabControl.Name = "AdminTabControl";
             AdminTabControl.SelectedIndex = 0;
-            AdminTabControl.Size = new Size(851, 452);
+            AdminTabControl.Size = new Size(851, 402);
             AdminTabControl.TabIndex = 2;
             // 
             // manageSecretary
@@ -84,7 +98,7 @@
             manageSecretary.Location = new Point(4, 29);
             manageSecretary.Name = "manageSecretary";
             manageSecretary.Padding = new Padding(3);
-            manageSecretary.Size = new Size(843, 419);
+            manageSecretary.Size = new Size(843, 369);
             manageSecretary.TabIndex = 3;
             manageSecretary.Text = "Secretaries";
             manageSecretary.UseVisualStyleBackColor = true;
@@ -97,9 +111,8 @@
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.Controls.Add(flowLayoutPanel3, 1, 1);
-            tableLayoutPanel3.Controls.Add(button8, 1, 2);
             tableLayoutPanel3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel3.Location = new Point(8, 8);
+            tableLayoutPanel3.Location = new Point(8, -61);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 3;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
@@ -114,8 +127,8 @@
             flowLayoutPanel3.AutoSize = true;
             flowLayoutPanel3.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             flowLayoutPanel3.Controls.Add(createSecretaryBtn);
-            flowLayoutPanel3.Controls.Add(button1);
-            flowLayoutPanel3.Controls.Add(button2);
+            flowLayoutPanel3.Controls.Add(updateSecretaryBtn);
+            flowLayoutPanel3.Controls.Add(displaySecretaryAccountsBtn);
             flowLayoutPanel3.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             flowLayoutPanel3.Location = new Point(287, 118);
@@ -134,16 +147,25 @@
             createSecretaryBtn.Text = "Create New Secretary";
             createSecretaryBtn.UseVisualStyleBackColor = true;
             // 
-            // button8
+            // updateSecretaryBtn
             // 
-            button8.Anchor = AnchorStyles.None;
-            button8.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button8.Location = new Point(290, 334);
-            button8.Name = "button8";
-            button8.Size = new Size(262, 55);
-            button8.TabIndex = 6;
-            button8.Text = "Logout";
-            button8.UseVisualStyleBackColor = true;
+            updateSecretaryBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            updateSecretaryBtn.Location = new Point(3, 64);
+            updateSecretaryBtn.Name = "updateSecretaryBtn";
+            updateSecretaryBtn.Size = new Size(262, 55);
+            updateSecretaryBtn.TabIndex = 5;
+            updateSecretaryBtn.Text = "Update Secretary Information";
+            updateSecretaryBtn.UseVisualStyleBackColor = true;
+            // 
+            // displaySecretaryAccountsBtn
+            // 
+            displaySecretaryAccountsBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displaySecretaryAccountsBtn.Location = new Point(3, 125);
+            displaySecretaryAccountsBtn.Name = "displaySecretaryAccountsBtn";
+            displaySecretaryAccountsBtn.Size = new Size(262, 55);
+            displaySecretaryAccountsBtn.TabIndex = 6;
+            displaySecretaryAccountsBtn.Text = "Display All Secretary Accounts";
+            displaySecretaryAccountsBtn.UseVisualStyleBackColor = true;
             // 
             // manageTrainers
             // 
@@ -151,7 +173,7 @@
             manageTrainers.Location = new Point(4, 29);
             manageTrainers.Name = "manageTrainers";
             manageTrainers.Padding = new Padding(3);
-            manageTrainers.Size = new Size(843, 419);
+            manageTrainers.Size = new Size(843, 369);
             manageTrainers.TabIndex = 1;
             manageTrainers.Text = "Trainers";
             manageTrainers.UseVisualStyleBackColor = true;
@@ -164,9 +186,8 @@
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel2.Controls.Add(flowLayoutPanel2, 1, 1);
-            tableLayoutPanel2.Controls.Add(button4, 1, 2);
             tableLayoutPanel2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel2.Location = new Point(8, 8);
+            tableLayoutPanel2.Location = new Point(8, -42);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
@@ -183,11 +204,13 @@
             flowLayoutPanel2.Controls.Add(addTrainerBtn);
             flowLayoutPanel2.Controls.Add(updateTrainerBtn);
             flowLayoutPanel2.Controls.Add(deleteTrainerBtn);
+            flowLayoutPanel2.Controls.Add(searchForATrainerBtn);
+            flowLayoutPanel2.Controls.Add(displayTrainerCoursesBtn);
             flowLayoutPanel2.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel2.Location = new Point(287, 118);
+            flowLayoutPanel2.Location = new Point(287, 57);
             flowLayoutPanel2.Name = "flowLayoutPanel2";
-            flowLayoutPanel2.Size = new Size(268, 183);
+            flowLayoutPanel2.Size = new Size(268, 305);
             flowLayoutPanel2.TabIndex = 6;
             flowLayoutPanel2.WrapContents = false;
             // 
@@ -221,23 +244,32 @@
             deleteTrainerBtn.Text = "Delete A Trainer";
             deleteTrainerBtn.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // searchForATrainerBtn
             // 
-            button4.Anchor = AnchorStyles.None;
-            button4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button4.Location = new Point(290, 334);
-            button4.Name = "button4";
-            button4.Size = new Size(262, 55);
-            button4.TabIndex = 6;
-            button4.Text = "Logout";
-            button4.UseVisualStyleBackColor = true;
+            searchForATrainerBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            searchForATrainerBtn.Location = new Point(3, 186);
+            searchForATrainerBtn.Name = "searchForATrainerBtn";
+            searchForATrainerBtn.Size = new Size(262, 55);
+            searchForATrainerBtn.TabIndex = 6;
+            searchForATrainerBtn.Text = "Search";
+            searchForATrainerBtn.UseVisualStyleBackColor = true;
+            // 
+            // displayTrainerCoursesBtn
+            // 
+            displayTrainerCoursesBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayTrainerCoursesBtn.Location = new Point(3, 247);
+            displayTrainerCoursesBtn.Name = "displayTrainerCoursesBtn";
+            displayTrainerCoursesBtn.Size = new Size(262, 55);
+            displayTrainerCoursesBtn.TabIndex = 7;
+            displayTrainerCoursesBtn.Text = "Display Trainer Courses";
+            displayTrainerCoursesBtn.UseVisualStyleBackColor = true;
             // 
             // manageCourses
             // 
             manageCourses.Controls.Add(tableLayoutPanel4);
             manageCourses.Location = new Point(4, 29);
             manageCourses.Name = "manageCourses";
-            manageCourses.Size = new Size(843, 419);
+            manageCourses.Size = new Size(843, 369);
             manageCourses.TabIndex = 2;
             manageCourses.Text = "Courses";
             manageCourses.UseVisualStyleBackColor = true;
@@ -250,9 +282,8 @@
             tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel4.Controls.Add(flowLayoutPanel4, 1, 1);
-            tableLayoutPanel4.Controls.Add(button11, 1, 2);
             tableLayoutPanel4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            tableLayoutPanel4.Location = new Point(8, 8);
+            tableLayoutPanel4.Location = new Point(8, -42);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RowCount = 3;
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
@@ -266,57 +297,143 @@
             flowLayoutPanel4.Anchor = AnchorStyles.None;
             flowLayoutPanel4.AutoSize = true;
             flowLayoutPanel4.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            flowLayoutPanel4.Controls.Add(button3);
-            flowLayoutPanel4.Controls.Add(button9);
-            flowLayoutPanel4.Controls.Add(button10);
+            flowLayoutPanel4.Controls.Add(addCourseBtn);
+            flowLayoutPanel4.Controls.Add(updateCourseBtn);
+            flowLayoutPanel4.Controls.Add(deleteCourseBtn);
+            flowLayoutPanel4.Controls.Add(searchCourseBtn);
+            flowLayoutPanel4.Controls.Add(displayCourses);
             flowLayoutPanel4.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel4.Location = new Point(287, 118);
+            flowLayoutPanel4.Location = new Point(287, 57);
             flowLayoutPanel4.Name = "flowLayoutPanel4";
-            flowLayoutPanel4.Size = new Size(268, 183);
+            flowLayoutPanel4.Size = new Size(268, 305);
             flowLayoutPanel4.TabIndex = 6;
             flowLayoutPanel4.WrapContents = false;
             // 
-            // button3
+            // addCourseBtn
             // 
-            button3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button3.Location = new Point(3, 3);
-            button3.Name = "button3";
-            button3.Size = new Size(262, 55);
-            button3.TabIndex = 5;
-            button3.Text = "Add New Trainer";
-            button3.UseVisualStyleBackColor = true;
+            addCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            addCourseBtn.Location = new Point(3, 3);
+            addCourseBtn.Name = "addCourseBtn";
+            addCourseBtn.Size = new Size(262, 55);
+            addCourseBtn.TabIndex = 5;
+            addCourseBtn.Text = "Add New Course";
+            addCourseBtn.UseVisualStyleBackColor = true;
             // 
-            // button9
+            // updateCourseBtn
             // 
-            button9.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button9.Location = new Point(3, 64);
-            button9.Name = "button9";
-            button9.Size = new Size(262, 55);
-            button9.TabIndex = 3;
-            button9.Text = "Update Trainer Information";
-            button9.UseVisualStyleBackColor = true;
+            updateCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            updateCourseBtn.Location = new Point(3, 64);
+            updateCourseBtn.Name = "updateCourseBtn";
+            updateCourseBtn.Size = new Size(262, 55);
+            updateCourseBtn.TabIndex = 3;
+            updateCourseBtn.Text = "Update Course Information";
+            updateCourseBtn.UseVisualStyleBackColor = true;
             // 
-            // button10
+            // deleteCourseBtn
             // 
-            button10.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button10.Location = new Point(3, 125);
-            button10.Name = "button10";
-            button10.Size = new Size(262, 55);
-            button10.TabIndex = 4;
-            button10.Text = "Delete A Trainer";
-            button10.UseVisualStyleBackColor = true;
+            deleteCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            deleteCourseBtn.Location = new Point(3, 125);
+            deleteCourseBtn.Name = "deleteCourseBtn";
+            deleteCourseBtn.Size = new Size(262, 55);
+            deleteCourseBtn.TabIndex = 4;
+            deleteCourseBtn.Text = "Delete A Course";
+            deleteCourseBtn.UseVisualStyleBackColor = true;
             // 
-            // button11
+            // searchCourseBtn
             // 
-            button11.Anchor = AnchorStyles.None;
-            button11.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button11.Location = new Point(290, 334);
-            button11.Name = "button11";
-            button11.Size = new Size(262, 55);
-            button11.TabIndex = 6;
-            button11.Text = "Logout";
-            button11.UseVisualStyleBackColor = true;
+            searchCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            searchCourseBtn.Location = new Point(3, 186);
+            searchCourseBtn.Name = "searchCourseBtn";
+            searchCourseBtn.Size = new Size(262, 55);
+            searchCourseBtn.TabIndex = 6;
+            searchCourseBtn.Text = "Search";
+            searchCourseBtn.UseVisualStyleBackColor = true;
+            // 
+            // displayCourses
+            // 
+            displayCourses.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayCourses.Location = new Point(3, 247);
+            displayCourses.Name = "displayCourses";
+            displayCourses.Size = new Size(262, 55);
+            displayCourses.TabIndex = 7;
+            displayCourses.Text = "Display All Courses";
+            displayCourses.UseVisualStyleBackColor = true;
+            // 
+            // reportsTab
+            // 
+            reportsTab.Controls.Add(tableLayoutPanel5);
+            reportsTab.Location = new Point(4, 29);
+            reportsTab.Name = "reportsTab";
+            reportsTab.Padding = new Padding(3);
+            reportsTab.Size = new Size(843, 369);
+            reportsTab.TabIndex = 4;
+            reportsTab.Text = "Reports";
+            reportsTab.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel5
+            // 
+            tableLayoutPanel5.Anchor = AnchorStyles.Bottom;
+            tableLayoutPanel5.ColumnCount = 3;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle());
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.Controls.Add(flowLayoutPanel5, 1, 1);
+            tableLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            tableLayoutPanel5.Location = new Point(8, -42);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 3;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle());
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.Size = new Size(843, 419);
+            tableLayoutPanel5.TabIndex = 8;
+            // 
+            // flowLayoutPanel5
+            // 
+            flowLayoutPanel5.Anchor = AnchorStyles.None;
+            flowLayoutPanel5.AutoSize = true;
+            flowLayoutPanel5.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowLayoutPanel5.Controls.Add(traineesPerCourseBtn);
+            flowLayoutPanel5.Controls.Add(paymentsPerCourseBtn);
+            flowLayoutPanel5.Controls.Add(mostPopularCourseBtn);
+            flowLayoutPanel5.FlowDirection = FlowDirection.TopDown;
+            flowLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            flowLayoutPanel5.Location = new Point(287, 118);
+            flowLayoutPanel5.Name = "flowLayoutPanel5";
+            flowLayoutPanel5.Size = new Size(268, 183);
+            flowLayoutPanel5.TabIndex = 6;
+            flowLayoutPanel5.WrapContents = false;
+            // 
+            // traineesPerCourseBtn
+            // 
+            traineesPerCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            traineesPerCourseBtn.Location = new Point(3, 3);
+            traineesPerCourseBtn.Name = "traineesPerCourseBtn";
+            traineesPerCourseBtn.Size = new Size(262, 55);
+            traineesPerCourseBtn.TabIndex = 7;
+            traineesPerCourseBtn.Text = "Trainees Per Course";
+            traineesPerCourseBtn.UseVisualStyleBackColor = true;
+            // 
+            // paymentsPerCourseBtn
+            // 
+            paymentsPerCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            paymentsPerCourseBtn.Location = new Point(3, 64);
+            paymentsPerCourseBtn.Name = "paymentsPerCourseBtn";
+            paymentsPerCourseBtn.Size = new Size(262, 55);
+            paymentsPerCourseBtn.TabIndex = 8;
+            paymentsPerCourseBtn.Text = "Payments Per Course";
+            paymentsPerCourseBtn.UseVisualStyleBackColor = true;
+            // 
+            // mostPopularCourseBtn
+            // 
+            mostPopularCourseBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            mostPopularCourseBtn.Location = new Point(3, 125);
+            mostPopularCourseBtn.Name = "mostPopularCourseBtn";
+            mostPopularCourseBtn.Size = new Size(262, 55);
+            mostPopularCourseBtn.TabIndex = 9;
+            mostPopularCourseBtn.Text = "Most Popular Course";
+            mostPopularCourseBtn.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel1
             // 
@@ -326,7 +443,6 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel1.Controls.Add(flowLayoutPanel1, 1, 1);
-            tableLayoutPanel1.Controls.Add(logoutBtn, 1, 2);
             tableLayoutPanel1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -350,36 +466,38 @@
             flowLayoutPanel1.TabIndex = 6;
             flowLayoutPanel1.WrapContents = false;
             // 
+            // panel1
+            // 
+            panel1.Controls.Add(adminDashBoardLabel);
+            panel1.Controls.Add(logoutBtn);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(851, 50);
+            panel1.TabIndex = 3;
+            // 
             // logoutBtn
             // 
-            logoutBtn.Anchor = AnchorStyles.None;
+            logoutBtn.Anchor = AnchorStyles.Right;
             logoutBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            logoutBtn.Location = new Point(290, 288);
+            logoutBtn.Location = new Point(739, 12);
             logoutBtn.Name = "logoutBtn";
-            logoutBtn.Size = new Size(262, 55);
-            logoutBtn.TabIndex = 6;
+            logoutBtn.Size = new Size(100, 35);
+            logoutBtn.TabIndex = 7;
             logoutBtn.Text = "Logout";
             logoutBtn.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // adminDashBoardLabel
             // 
-            button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button1.Location = new Point(3, 64);
-            button1.Name = "button1";
-            button1.Size = new Size(262, 55);
-            button1.TabIndex = 5;
-            button1.Text = "Create New Secretary";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button2.Location = new Point(3, 125);
-            button2.Name = "button2";
-            button2.Size = new Size(262, 55);
-            button2.TabIndex = 6;
-            button2.Text = "Create New Secretary";
-            button2.UseVisualStyleBackColor = true;
+            adminDashBoardLabel.Anchor = AnchorStyles.Left;
+            adminDashBoardLabel.Location = new Point(12, 17);
+            adminDashBoardLabel.Name = "adminDashBoardLabel";
+            adminDashBoardLabel.Padding = new Padding(10, 0, 0, 0);
+            adminDashBoardLabel.Size = new Size(167, 25);
+            adminDashBoardLabel.TabIndex = 8;
+            adminDashBoardLabel.Text = "Admin Dashboard";
+            adminDashBoardLabel.TextAlign = ContentAlignment.MiddleLeft;
+            adminDashBoardLabel.Click += adminDashBoardLabel_Click;
             // 
             // Admin
             // 
@@ -387,6 +505,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(851, 452);
             Controls.Add(AdminTabControl);
+            Controls.Add(panel1);
             Name = "Admin";
             Text = "Admin";
             AdminTabControl.ResumeLayout(false);
@@ -402,8 +521,13 @@
             tableLayoutPanel4.ResumeLayout(false);
             tableLayoutPanel4.PerformLayout();
             flowLayoutPanel4.ResumeLayout(false);
+            reportsTab.ResumeLayout(false);
+            tableLayoutPanel5.ResumeLayout(false);
+            tableLayoutPanel5.PerformLayout();
+            flowLayoutPanel5.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -413,29 +537,38 @@
         private TabPage tabPage1;
         private TableLayoutPanel tableLayoutPanel1;
         private FlowLayoutPanel flowLayoutPanel1;
-        private Button logoutBtn;
         private TabPage manageTrainers;
         private TableLayoutPanel tableLayoutPanel2;
         private FlowLayoutPanel flowLayoutPanel2;
-        private Button button1;
-        private Button button2;
+        private Button updateSecretaryBtn;
+        private Button displaySecretaryAccountsBtn;
         private Button updateTrainerBtn;
-        private Button button4;
         private TabPage manageCourses;
         private TabPage manageSecretary;
         private TableLayoutPanel tableLayoutPanel3;
         private FlowLayoutPanel flowLayoutPanel3;
-        private Button button5;
-        private Button button6;
-        private Button button8;
+
+        private Button logOutBtn2;
         private Button createSecretaryBtn;
         private System.Windows.Forms.Button addTrainerBtn;
         private System.Windows.Forms.Button deleteTrainerBtn;
         private TableLayoutPanel tableLayoutPanel4;
         private FlowLayoutPanel flowLayoutPanel4;
-        private Button button3;
-        private Button button9;
-        private Button button10;
-        private Button button11;
+        private Button updateCourseBtn;
+        private Button addCourseBtn;
+        private Button deleteCourseBtn;
+        private Button searchForATrainerBtn;
+        private Button displayTrainerCoursesBtn;
+        private Button searchCourseBtn;
+        private Button displayCourses;
+        private TabPage reportsTab;
+        private TableLayoutPanel tableLayoutPanel5;
+        private FlowLayoutPanel flowLayoutPanel5;
+        private Button traineesPerCourseBtn;
+        private Button paymentsPerCourseBtn;
+        private Button mostPopularCourseBtn;
+        private Panel panel1;
+        private Label adminDashBoardLabel;
+        private Button logoutBtn;
     }
 }
