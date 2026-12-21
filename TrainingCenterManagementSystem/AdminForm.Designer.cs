@@ -475,7 +475,6 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(901, 50);
             panel1.TabIndex = 3;
-            panel1.Paint += this.panel1_Paint;
             // 
             // adminDashBoardLabel
             // 
@@ -509,7 +508,6 @@
             Controls.Add(panel1);
             Name = "adminForm";
             Text = "Admin";
-            Load += this.adminForm_Load;
             AdminTabControl.ResumeLayout(false);
             manageSecretary.ResumeLayout(false);
             tableLayoutPanel3.ResumeLayout(false);
