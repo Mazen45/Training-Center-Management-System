@@ -50,5 +50,14 @@ namespace TrainingCenterManagementSystem
             this.Hide();
             updateForm.Show();
         }
+
+        private void displaySecretaryAccountsBtn_Click(object sender, EventArgs e)
+        {
+            displaySecretaryAccountsForm displayForm = new displaySecretaryAccountsForm();
+            displayForm.FormClosed += (s, args) => this.Show();
+            this.Hide();
+            displayForm.Show();
+
+        }
     }
 }

@@ -168,6 +168,7 @@
             displaySecretaryAccountsBtn.TabIndex = 6;
             displaySecretaryAccountsBtn.Text = "Display All Secretary Accounts";
             displaySecretaryAccountsBtn.UseVisualStyleBackColor = true;
+            displaySecretaryAccountsBtn.Click += displaySecretaryAccountsBtn_Click;
             // 
             // manageTrainers
             // 

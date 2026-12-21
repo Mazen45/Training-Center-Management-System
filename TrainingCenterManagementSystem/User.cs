@@ -6,7 +6,7 @@ namespace TrainingCenterManagementSystem
 {
     public abstract class User {
     
-        public int ID { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
         public string Address { get; set; }
 
