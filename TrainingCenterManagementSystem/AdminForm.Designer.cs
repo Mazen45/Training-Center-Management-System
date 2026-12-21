@@ -157,6 +157,7 @@
             updateSecretaryBtn.TabIndex = 5;
             updateSecretaryBtn.Text = "Update Secretary Information";
             updateSecretaryBtn.UseVisualStyleBackColor = true;
+            updateSecretaryBtn.Click += updateSecretaryBtn_Click;
             // 
             // displaySecretaryAccountsBtn
             // 
