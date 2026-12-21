@@ -42,7 +42,7 @@
             label2 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
             cancelBtn = new Button();
-            createSecretaryBtn = new Button();
+            updateSecretaryBtn = new Button();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -196,7 +196,7 @@
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.Controls.Add(cancelBtn, 1, 0);
-            tableLayoutPanel3.Controls.Add(createSecretaryBtn, 0, 0);
+            tableLayoutPanel3.Controls.Add(updateSecretaryBtn, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(211, 340);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -214,16 +214,18 @@
             cancelBtn.TabIndex = 5;
             cancelBtn.Text = "Cancel";
             cancelBtn.UseVisualStyleBackColor = true;
+            cancelBtn.Click += cancelBtn_Click;
             // 
-            // createSecretaryBtn
+            // updateSecretaryBtn
             // 
-            createSecretaryBtn.Anchor = AnchorStyles.None;
-            createSecretaryBtn.Location = new Point(3, 30);
-            createSecretaryBtn.Name = "createSecretaryBtn";
-            createSecretaryBtn.Size = new Size(183, 47);
-            createSecretaryBtn.TabIndex = 4;
-            createSecretaryBtn.Text = "Create Secretary Account";
-            createSecretaryBtn.UseVisualStyleBackColor = true;
+            updateSecretaryBtn.Anchor = AnchorStyles.None;
+            updateSecretaryBtn.Location = new Point(3, 30);
+            updateSecretaryBtn.Name = "updateSecretaryBtn";
+            updateSecretaryBtn.Size = new Size(183, 47);
+            updateSecretaryBtn.TabIndex = 4;
+            updateSecretaryBtn.Text = "Update";
+            updateSecretaryBtn.UseVisualStyleBackColor = true;
+            updateSecretaryBtn.Click += updateSecretaryBtn_Click;
             // 
             // updateSecretaryInfo
             // 
@@ -232,7 +234,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(tableLayoutPanel1);
             Name = "updateSecretaryInfo";
-            Text = "updateSecretaryInfo";
+            Text = "Update Secretary Info";
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             flowLayoutPanel1.ResumeLayout(false);
@@ -259,6 +261,6 @@
         private Label label2;
         private TableLayoutPanel tableLayoutPanel3;
         private Button cancelBtn;
-        private Button createSecretaryBtn;
+        private Button updateSecretaryBtn;
     }
 }

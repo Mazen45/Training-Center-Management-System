@@ -46,13 +46,14 @@ namespace TrainingCenterManagementSystem
             try
             {
                 TCMSContext ctx = new TCMSContext();
-                var s = ctx.Secretaries.Where(sec => sec.Username == updateList.SelectedItem.ToString()).Single();
+                Secretary s = ctx.Secretaries.Where(sec => sec.Username == updateList.SelectedItem.ToString()).Single();
                 updateSecretaryInfo usi = new updateSecretaryInfo(s);
                 usi.FormClosed += (s, args) => this.Show();
                 usi.Show();
                 this.Hide();
-                
-            }catch(Exception ex)
+
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show("UpdateSecretary: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
@@ -60,6 +61,11 @@ namespace TrainingCenterManagementSystem
 
 
 
+        }
+
+        private void cancelBtn_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

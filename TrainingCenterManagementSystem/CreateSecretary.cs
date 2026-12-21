@@ -50,7 +50,6 @@ namespace TrainingCenterManagementSystem
                     ctx.Secretaries.Add(s);
                     ctx.SaveChanges();
                     MessageBox.Show("Account Added Successfully.", "Add New Account", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    CreateSecretary createSecretary = new CreateSecretary();
                     this.Close();
 
                 }
