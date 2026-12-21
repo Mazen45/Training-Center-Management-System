@@ -43,7 +43,7 @@
             tableLayoutPanel5 = new TableLayoutPanel();
             flowLayoutPanel5 = new FlowLayoutPanel();
             displayUnassignedTraineesBtn = new Button();
-            this.assignTraineeToGroupBtn = new Button();
+            assignTraineeToGroupBtn = new Button();
             removeTraineeFromGroupBtn = new Button();
             tableLayoutPanel2 = new TableLayoutPanel();
             flowLayoutPanel2 = new FlowLayoutPanel();
@@ -55,28 +55,29 @@
             logoutBtn = new Button();
             allocationTab = new TabPage();
             AdminTabControl = new TabControl();
-            managePaymentsTab = new TabPage();
-            adminDashBoardLabel = new Label();
-            panel1 = new Panel();
-            assignTraineeToGroupBtn = new Button();
             traineesTab = new TabPage();
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             addNewTraineeBtn = new Button();
             updateTraineeInfoBtn = new Button();
             searchTraineeBtn = new Button();
-            trainingGroupsTab = new TabPage();
-            registrationTab = new TabPage();
             displayTraineeCoursesBtn = new Button();
+            trainingGroupsTab = new TabPage();
             tableLayoutPanel6 = new TableLayoutPanel();
             flowLayoutPanel6 = new FlowLayoutPanel();
             createTrainingGroupBtn = new Button();
             updateTrainingGroupBtn = new Button();
             displayCourseGroupsBtn = new Button();
+            registrationTab = new TabPage();
             tableLayoutPanel7 = new TableLayoutPanel();
             flowLayoutPanel7 = new FlowLayoutPanel();
             registerTraineeBtn = new Button();
             secTraineesPerCourseBtn = new Button();
+            managePaymentsTab = new TabPage();
+            adminDashBoardLabel = new Label();
+            panel1 = new Panel();
+            displayGroupTraineesBtn = new Button();
+            displayTraineeGroupsBtn = new Button();
             tableLayoutPanel4.SuspendLayout();
             flowLayoutPanel4.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -87,16 +88,16 @@
             flowLayoutPanel2.SuspendLayout();
             allocationTab.SuspendLayout();
             AdminTabControl.SuspendLayout();
-            panel1.SuspendLayout();
             traineesTab.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             trainingGroupsTab.SuspendLayout();
-            registrationTab.SuspendLayout();
             tableLayoutPanel6.SuspendLayout();
             flowLayoutPanel6.SuspendLayout();
+            registrationTab.SuspendLayout();
             tableLayoutPanel7.SuspendLayout();
             flowLayoutPanel7.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel4
@@ -274,13 +275,15 @@
             flowLayoutPanel5.AutoSize = true;
             flowLayoutPanel5.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             flowLayoutPanel5.Controls.Add(displayUnassignedTraineesBtn);
-            flowLayoutPanel5.Controls.Add(this.assignTraineeToGroupBtn);
+            flowLayoutPanel5.Controls.Add(assignTraineeToGroupBtn);
             flowLayoutPanel5.Controls.Add(removeTraineeFromGroupBtn);
+            flowLayoutPanel5.Controls.Add(displayGroupTraineesBtn);
+            flowLayoutPanel5.Controls.Add(displayTraineeGroupsBtn);
             flowLayoutPanel5.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            flowLayoutPanel5.Location = new Point(259, 89);
+            flowLayoutPanel5.Location = new Point(259, 28);
             flowLayoutPanel5.Name = "flowLayoutPanel5";
-            flowLayoutPanel5.Size = new Size(268, 183);
+            flowLayoutPanel5.Size = new Size(268, 305);
             flowLayoutPanel5.TabIndex = 6;
             flowLayoutPanel5.WrapContents = false;
             // 
@@ -296,13 +299,13 @@
             // 
             // assignTraineeToGroupBtn
             // 
-            this.assignTraineeToGroupBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            this.assignTraineeToGroupBtn.Location = new Point(3, 64);
-            this.assignTraineeToGroupBtn.Name = "assignTraineeToGroupBtn";
-            this.assignTraineeToGroupBtn.Size = new Size(262, 55);
-            this.assignTraineeToGroupBtn.TabIndex = 8;
-            this.assignTraineeToGroupBtn.Text = "Assign Trainee to Group";
-            this.assignTraineeToGroupBtn.UseVisualStyleBackColor = true;
+            assignTraineeToGroupBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            assignTraineeToGroupBtn.Location = new Point(3, 64);
+            assignTraineeToGroupBtn.Name = "assignTraineeToGroupBtn";
+            assignTraineeToGroupBtn.Size = new Size(262, 55);
+            assignTraineeToGroupBtn.TabIndex = 9;
+            assignTraineeToGroupBtn.Text = "Assign Trainee To Group";
+            assignTraineeToGroupBtn.UseVisualStyleBackColor = true;
             // 
             // removeTraineeFromGroupBtn
             // 
@@ -310,7 +313,7 @@
             removeTraineeFromGroupBtn.Location = new Point(3, 125);
             removeTraineeFromGroupBtn.Name = "removeTraineeFromGroupBtn";
             removeTraineeFromGroupBtn.Size = new Size(262, 55);
-            removeTraineeFromGroupBtn.TabIndex = 9;
+            removeTraineeFromGroupBtn.TabIndex = 10;
             removeTraineeFromGroupBtn.Text = "Remove Trainee From Group";
             removeTraineeFromGroupBtn.UseVisualStyleBackColor = true;
             // 
@@ -436,48 +439,6 @@
             AdminTabControl.Size = new Size(800, 400);
             AdminTabControl.TabIndex = 6;
             // 
-            // managePaymentsTab
-            // 
-            managePaymentsTab.Location = new Point(4, 29);
-            managePaymentsTab.Name = "managePaymentsTab";
-            managePaymentsTab.Size = new Size(792, 367);
-            managePaymentsTab.TabIndex = 5;
-            managePaymentsTab.Text = "Payments";
-            managePaymentsTab.UseVisualStyleBackColor = true;
-            // 
-            // adminDashBoardLabel
-            // 
-            adminDashBoardLabel.Anchor = AnchorStyles.Left;
-            adminDashBoardLabel.Location = new Point(12, 19);
-            adminDashBoardLabel.Name = "adminDashBoardLabel";
-            adminDashBoardLabel.Padding = new Padding(10, 0, 0, 0);
-            adminDashBoardLabel.Size = new Size(167, 25);
-            adminDashBoardLabel.TabIndex = 8;
-            adminDashBoardLabel.Text = "Secretary Dashboard";
-            adminDashBoardLabel.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(assignTraineeToGroupBtn);
-            panel1.Controls.Add(adminDashBoardLabel);
-            panel1.Controls.Add(logoutBtn);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(800, 50);
-            panel1.TabIndex = 7;
-            // 
-            // button1
-            // 
-            assignTraineeToGroupBtn.Anchor = AnchorStyles.Right;
-            assignTraineeToGroupBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            assignTraineeToGroupBtn.Location = new Point(688, 9);
-            assignTraineeToGroupBtn.Name = "button1";
-            assignTraineeToGroupBtn.Size = new Size(100, 35);
-            assignTraineeToGroupBtn.TabIndex = 9;
-            assignTraineeToGroupBtn.Text = "Logout";
-            assignTraineeToGroupBtn.UseVisualStyleBackColor = true;
-            // 
             // traineesTab
             // 
             traineesTab.Controls.Add(tableLayoutPanel1);
@@ -553,26 +514,6 @@
             searchTraineeBtn.Text = "Search";
             searchTraineeBtn.UseVisualStyleBackColor = true;
             // 
-            // trainingGroupsTab
-            // 
-            trainingGroupsTab.Controls.Add(tableLayoutPanel6);
-            trainingGroupsTab.Location = new Point(4, 29);
-            trainingGroupsTab.Name = "trainingGroupsTab";
-            trainingGroupsTab.Size = new Size(792, 367);
-            trainingGroupsTab.TabIndex = 7;
-            trainingGroupsTab.Text = "Training Groups";
-            trainingGroupsTab.UseVisualStyleBackColor = true;
-            // 
-            // registrationTab
-            // 
-            registrationTab.Controls.Add(tableLayoutPanel7);
-            registrationTab.Location = new Point(4, 29);
-            registrationTab.Name = "registrationTab";
-            registrationTab.Size = new Size(792, 367);
-            registrationTab.TabIndex = 8;
-            registrationTab.Text = "Registration";
-            registrationTab.UseVisualStyleBackColor = true;
-            // 
             // displayTraineeCoursesBtn
             // 
             displayTraineeCoursesBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -582,6 +523,16 @@
             displayTraineeCoursesBtn.TabIndex = 10;
             displayTraineeCoursesBtn.Text = "Display Trainee Courses";
             displayTraineeCoursesBtn.UseVisualStyleBackColor = true;
+            // 
+            // trainingGroupsTab
+            // 
+            trainingGroupsTab.Controls.Add(tableLayoutPanel6);
+            trainingGroupsTab.Location = new Point(4, 29);
+            trainingGroupsTab.Name = "trainingGroupsTab";
+            trainingGroupsTab.Size = new Size(792, 367);
+            trainingGroupsTab.TabIndex = 7;
+            trainingGroupsTab.Text = "Training Groups";
+            trainingGroupsTab.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel6
             // 
@@ -647,6 +598,16 @@
             displayCourseGroupsBtn.Text = "Display Course Groups";
             displayCourseGroupsBtn.UseVisualStyleBackColor = true;
             // 
+            // registrationTab
+            // 
+            registrationTab.Controls.Add(tableLayoutPanel7);
+            registrationTab.Location = new Point(4, 29);
+            registrationTab.Name = "registrationTab";
+            registrationTab.Size = new Size(792, 367);
+            registrationTab.TabIndex = 8;
+            registrationTab.Text = "Registration";
+            registrationTab.UseVisualStyleBackColor = true;
+            // 
             // tableLayoutPanel7
             // 
             tableLayoutPanel7.ColumnCount = 3;
@@ -700,6 +661,56 @@
             secTraineesPerCourseBtn.Text = "Trainees Per Course";
             secTraineesPerCourseBtn.UseVisualStyleBackColor = true;
             // 
+            // managePaymentsTab
+            // 
+            managePaymentsTab.Location = new Point(4, 29);
+            managePaymentsTab.Name = "managePaymentsTab";
+            managePaymentsTab.Size = new Size(792, 367);
+            managePaymentsTab.TabIndex = 5;
+            managePaymentsTab.Text = "Payments";
+            managePaymentsTab.UseVisualStyleBackColor = true;
+            // 
+            // adminDashBoardLabel
+            // 
+            adminDashBoardLabel.Anchor = AnchorStyles.Left;
+            adminDashBoardLabel.Location = new Point(12, 19);
+            adminDashBoardLabel.Name = "adminDashBoardLabel";
+            adminDashBoardLabel.Padding = new Padding(10, 0, 0, 0);
+            adminDashBoardLabel.Size = new Size(167, 25);
+            adminDashBoardLabel.TabIndex = 8;
+            adminDashBoardLabel.Text = "Secretary Dashboard";
+            adminDashBoardLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(adminDashBoardLabel);
+            panel1.Controls.Add(logoutBtn);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(800, 50);
+            panel1.TabIndex = 7;
+            // 
+            // displayGroupTraineesBtn
+            // 
+            displayGroupTraineesBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayGroupTraineesBtn.Location = new Point(3, 186);
+            displayGroupTraineesBtn.Name = "displayGroupTraineesBtn";
+            displayGroupTraineesBtn.Size = new Size(262, 55);
+            displayGroupTraineesBtn.TabIndex = 11;
+            displayGroupTraineesBtn.Text = "Display Group Trainees";
+            displayGroupTraineesBtn.UseVisualStyleBackColor = true;
+            // 
+            // displayTraineeGroupsBtn
+            // 
+            displayTraineeGroupsBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayTraineeGroupsBtn.Location = new Point(3, 247);
+            displayTraineeGroupsBtn.Name = "displayTraineeGroupsBtn";
+            displayTraineeGroupsBtn.Size = new Size(262, 55);
+            displayTraineeGroupsBtn.TabIndex = 12;
+            displayTraineeGroupsBtn.Text = "Display Trainee Groups";
+            displayTraineeGroupsBtn.UseVisualStyleBackColor = true;
+            // 
             // SecretaryForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -723,19 +734,19 @@
             flowLayoutPanel2.ResumeLayout(false);
             allocationTab.ResumeLayout(false);
             AdminTabControl.ResumeLayout(false);
-            panel1.ResumeLayout(false);
             traineesTab.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             flowLayoutPanel1.ResumeLayout(false);
             trainingGroupsTab.ResumeLayout(false);
-            registrationTab.ResumeLayout(false);
             tableLayoutPanel6.ResumeLayout(false);
             tableLayoutPanel6.PerformLayout();
             flowLayoutPanel6.ResumeLayout(false);
+            registrationTab.ResumeLayout(false);
             tableLayoutPanel7.ResumeLayout(false);
             tableLayoutPanel7.PerformLayout();
             flowLayoutPanel7.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -758,7 +769,7 @@
         private FlowLayoutPanel flowLayoutPanel5;
         private Button displayUnassignedTraineesBtn;
         private Button paymentsPerCourseBtn;
-        private Button removeTraineeFromGroupBtn;
+        private Button assignTraineeToGroupBtn;
         private TabPage manageTrainers;
         private TableLayoutPanel tableLayoutPanel2;
         private FlowLayoutPanel flowLayoutPanel2;
@@ -773,7 +784,6 @@
         private TabControl AdminTabControl;
         private Label adminDashBoardLabel;
         private Panel panel1;
-        private Button assignTraineeToGroupBtn;
         private TabPage managePaymentsTab;
         private TabPage traineesTab;
         private TableLayoutPanel tableLayoutPanel1;
@@ -793,5 +803,8 @@
         private FlowLayoutPanel flowLayoutPanel7;
         private Button registerTraineeBtn;
         private Button secTraineesPerCourseBtn;
+        private Button removeTraineeFromGroupBtn;
+        private Button displayGroupTraineesBtn;
+        private Button displayTraineeGroupsBtn;
     }
 }
