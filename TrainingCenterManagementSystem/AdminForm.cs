@@ -29,5 +29,18 @@ namespace TrainingCenterManagementSystem
         {
 
         }
+
+        private void logoutBtn_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void createSecretaryBtn_Click(object sender, EventArgs e)
+        {
+            CreateSecretary secretaryForm = new CreateSecretary();
+            secretaryForm.FormClosed += (s, args) => this.Show();
+            this.Hide();
+            secretaryForm.Show();
+        }
     }
 }

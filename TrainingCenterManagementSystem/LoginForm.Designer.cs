@@ -31,8 +31,8 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
+            this.pswdBx = new TextBox();
+            usernameBx = new TextBox();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             rdoSecretary = new RadioButton();
             rdoAdmin = new RadioButton();
@@ -69,22 +69,22 @@
             label3.TabIndex = 4;
             label3.Text = "Password";
             // 
-            // textBox2
+            // pswdBx
             // 
-            textBox2.Location = new Point(324, 184);
-            textBox2.Multiline = true;
-            textBox2.Name = "textBox2";
-            textBox2.PasswordChar = '*';
-            textBox2.Size = new Size(177, 38);
-            textBox2.TabIndex = 3;
+            this.pswdBx.Location = new Point(324, 184);
+            this.pswdBx.Multiline = true;
+            this.pswdBx.Name = "pswdBx";
+            this.pswdBx.PasswordChar = '*';
+            this.pswdBx.Size = new Size(177, 38);
+            this.pswdBx.TabIndex = 3;
             // 
-            // textBox1
+            // usernameBx
             // 
-            textBox1.Location = new Point(324, 132);
-            textBox1.Multiline = true;
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(177, 38);
-            textBox1.TabIndex = 5;
+            usernameBx.Location = new Point(324, 132);
+            usernameBx.Multiline = true;
+            usernameBx.Name = "usernameBx";
+            usernameBx.Size = new Size(177, 38);
+            usernameBx.TabIndex = 5;
             // 
             // rdoSecretary
             // 
@@ -116,6 +116,7 @@
             loginBtn.TabIndex = 8;
             loginBtn.Text = "Login";
             loginBtn.UseVisualStyleBackColor = true;
+            loginBtn.Click += loginBtn_Click;
             // 
             // groupBox1
             // 
@@ -123,10 +124,10 @@
             groupBox1.Controls.Add(loginBtn);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(rdoAdmin);
-            groupBox1.Controls.Add(textBox2);
+            groupBox1.Controls.Add(this.pswdBx);
             groupBox1.Controls.Add(rdoSecretary);
             groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(textBox1);
+            groupBox1.Controls.Add(usernameBx);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(776, 426);
@@ -152,8 +153,8 @@
         private Label label1;
         private Label label2;
         private Label label3;
-        private TextBox textBox2;
-        private TextBox textBox1;
+        private TextBox pswdBx;
+        private TextBox usernameBx;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private RadioButton rdoSecretary;
         private RadioButton rdoAdmin;

@@ -21,5 +21,30 @@ namespace TrainingCenterManagementSystem
         {
 
         }
+
+        private void loginBtn_Click(object sender, EventArgs e)
+        {
+            //Check User Credentials
+            if (usernameBx.Text == "Mazen" && pswdBx.Text == "1234" && rdoAdmin.Checked)
+            {
+                adminForm admin = new adminForm();
+                admin.FormClosed += (s, args) => { usernameBx.Text = ""; pswdBx.Text = ""; rdoAdmin.Checked = false; this.Show(); };
+                admin.Show();
+                this.Hide();
+                
+            }else if (true) //TO DO: Get secretary credentials from db
+            {
+
+            }
+            else
+            {
+                MessageBox.Show("Invalid Credentials. Please check your username and password.", "Login Failed");
+            }
+        }
+         
+
+            
+
+        }
     }
-}
+
