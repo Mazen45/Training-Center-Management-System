@@ -42,5 +42,10 @@ namespace TrainingCenterManagementSystem
             trainer = trainerList.SelectedItem as Trainer;
             Helpers.openForm(this, new ShowTrainerCourses(trainer.Id));
         }
+
+        private void cancelBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

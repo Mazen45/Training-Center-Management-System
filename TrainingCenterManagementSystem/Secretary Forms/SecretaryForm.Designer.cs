@@ -510,6 +510,7 @@
             addNewTraineeBtn.TabIndex = 7;
             addNewTraineeBtn.Text = "Add New Trainee";
             addNewTraineeBtn.UseVisualStyleBackColor = true;
+            addNewTraineeBtn.Click += addNewTraineeBtn_Click;
             // 
             // updateTraineeInfoBtn
             // 

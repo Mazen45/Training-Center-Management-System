@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using TrainingCenterManagementSystem.Secretary_Forms;
 
 namespace TrainingCenterManagementSystem
 {
@@ -23,6 +24,11 @@ namespace TrainingCenterManagementSystem
         private void logoutBtn_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void addNewTraineeBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new addTraineeForm());
         }
     }
 }
