@@ -20,6 +20,7 @@ namespace TrainingCenterManagementSystem
             titleBx.Text = c.Title;
             descriptionBx.Text = c.Description;
             feeBx.Text = c.Fee.ToString();
+            trainerList.DataSource = new TCMSContext().Trainers.ToList(); ;
         }
 
 
@@ -29,14 +30,15 @@ namespace TrainingCenterManagementSystem
             try
             {
 
-                //Update the selected secretary
+                //Update the selected Course
                 TCMSContext ctx = new TCMSContext();
-                Course updatedCourse = ctx.Courses.Single(c => c.Title == course.Title);
+                Course updatedCourse = ctx.Courses.Single(c => c.CourseId == course.CourseId);
 
                 updatedCourse.Title = titleBx.Text;
                 updatedCourse.Description = descriptionBx.Text;
                 updatedCourse.Fee = Decimal.Parse(feeBx.Text);
-                
+                updatedCourse.trainerId = (trainerList.SelectedItem as Trainer).Id;
+
                 ctx.SaveChanges();
                 MessageBox.Show("Course Updated Successfully.", "Update Course Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
@@ -47,9 +49,14 @@ namespace TrainingCenterManagementSystem
             catch (Exception ex)
             {
 
-                MessageBox.Show("UpdateSecretaryInfo: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        }
+
+        private void cancelBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

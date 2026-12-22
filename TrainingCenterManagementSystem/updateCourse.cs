@@ -16,12 +16,14 @@ namespace TrainingCenterManagementSystem
             try
             {
                 TCMSContext ctx = new TCMSContext();
-                var courses = ctx.Courses.Select(s => s.Title).ToList();
-                updateList.DataSource = courses;
+                updateList.DisplayMember = "Title";
+                updateList.ValueMember = "CourseId";
+                updateList.DataSource= ctx.Courses.ToList();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("UpdateCourses: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //"UpdateCourse: An Unexpected Error Occurred, Please Try Again"
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
         }
@@ -33,11 +35,12 @@ namespace TrainingCenterManagementSystem
                 //Get the selected Course username and pass the Course object to the update form 
 
                 TCMSContext ctx = new TCMSContext();
-                Course c = ctx.Courses.Where(sec => sec.Title == updateList.SelectedItem.ToString()).Single();
+                Course? course = updateList.SelectedItem as Course;
+                Course c = ctx.Courses.Where(cs => cs.CourseId == course.CourseId).Single();
                 updateCourseInfoForm cform = new updateCourseInfoForm(c);
                 cform.FormClosed += (s, args) =>
                 {
-                    updateList.DataSource = ctx.Courses.Select(c => c.Title).ToList();
+                    updateList.DataSource = ctx.Courses.ToList();
 
                 };
                 Helpers.openForm(this, cform);
@@ -48,7 +51,7 @@ namespace TrainingCenterManagementSystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show("UpdateSecretary: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("UpdateCourse: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
         }

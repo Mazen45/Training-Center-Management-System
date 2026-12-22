@@ -348,6 +348,7 @@
             deleteCourseBtn.TabIndex = 4;
             deleteCourseBtn.Text = "Delete A Course";
             deleteCourseBtn.UseVisualStyleBackColor = true;
+            deleteCourseBtn.Click += deleteCourseBtn_Click;
             // 
             // searchCourseBtn
             // 

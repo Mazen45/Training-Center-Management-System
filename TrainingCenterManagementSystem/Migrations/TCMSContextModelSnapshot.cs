@@ -43,12 +43,12 @@ namespace TrainingCenterManagementSystem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TrainerId")
+                    b.Property<int>("trainerId")
                         .HasColumnType("int");
 
                     b.HasKey("CourseId");
 
-                    b.HasIndex("TrainerId");
+                    b.HasIndex("trainerId");
 
                     b.ToTable("Courses");
                 });
@@ -177,9 +177,13 @@ namespace TrainingCenterManagementSystem.Migrations
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Course", b =>
                 {
-                    b.HasOne("TrainingCenterManagementSystem.Trainer", null)
+                    b.HasOne("TrainingCenterManagementSystem.Trainer", "Trainer")
                         .WithMany("Courses")
-                        .HasForeignKey("TrainerId");
+                        .HasForeignKey("trainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trainer");
                 });
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Trainer", b =>

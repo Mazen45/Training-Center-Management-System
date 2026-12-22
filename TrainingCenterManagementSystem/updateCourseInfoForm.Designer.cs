@@ -31,12 +31,14 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             tableLayoutPanel2 = new TableLayoutPanel();
+            label3 = new Label();
+            feeBx = new TextBox();
             label5 = new Label();
             label4 = new Label();
             titleBx = new TextBox();
             label1 = new Label();
-            feeBx = new TextBox();
             descriptionBx = new TextBox();
+            trainerList = new ComboBox();
             label2 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
             cancelBtn = new Button();
@@ -71,9 +73,9 @@
             flowLayoutPanel1.Anchor = AnchorStyles.None;
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(tableLayoutPanel2);
-            flowLayoutPanel1.Location = new Point(211, 142);
+            flowLayoutPanel1.Location = new Point(211, 116);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(378, 165);
+            flowLayoutPanel1.Size = new Size(378, 218);
             flowLayoutPanel1.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -84,20 +86,42 @@
             tableLayoutPanel2.ColumnCount = 2;
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.Controls.Add(label3, 0, 3);
+            tableLayoutPanel2.Controls.Add(feeBx, 1, 2);
             tableLayoutPanel2.Controls.Add(label5, 0, 1);
             tableLayoutPanel2.Controls.Add(label4, 0, 0);
             tableLayoutPanel2.Controls.Add(titleBx, 1, 0);
             tableLayoutPanel2.Controls.Add(label1, 0, 2);
-            tableLayoutPanel2.Controls.Add(feeBx, 1, 2);
             tableLayoutPanel2.Controls.Add(descriptionBx, 1, 1);
+            tableLayoutPanel2.Controls.Add(trainerList, 1, 3);
             tableLayoutPanel2.Location = new Point(3, 3);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 3;
+            tableLayoutPanel2.RowCount = 4;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.Size = new Size(372, 159);
-            tableLayoutPanel2.TabIndex = 4;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            tableLayoutPanel2.Size = new Size(372, 212);
+            tableLayoutPanel2.TabIndex = 5;
+            // 
+            // label3
+            // 
+            label3.Anchor = AnchorStyles.Left;
+            label3.AutoSize = true;
+            label3.Location = new Point(3, 175);
+            label3.Name = "label3";
+            label3.Size = new Size(54, 20);
+            label3.TabIndex = 13;
+            label3.Text = "Trainer";
+            label3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // feeBx
+            // 
+            feeBx.Location = new Point(189, 109);
+            feeBx.Multiline = true;
+            feeBx.Name = "feeBx";
+            feeBx.Size = new Size(180, 47);
+            feeBx.TabIndex = 12;
             // 
             // label5
             // 
@@ -140,14 +164,6 @@
             label1.Text = "Fee";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // feeBx
-            // 
-            feeBx.Location = new Point(189, 109);
-            feeBx.Multiline = true;
-            feeBx.Name = "feeBx";
-            feeBx.Size = new Size(180, 47);
-            feeBx.TabIndex = 9;
-            // 
             // descriptionBx
             // 
             descriptionBx.Location = new Point(189, 56);
@@ -156,11 +172,22 @@
             descriptionBx.Size = new Size(180, 47);
             descriptionBx.TabIndex = 10;
             // 
+            // trainerList
+            // 
+            trainerList.Anchor = AnchorStyles.None;
+            trainerList.DisplayMember = "Name";
+            trainerList.Font = new Font("Segoe UI", 12F);
+            trainerList.FormattingEnabled = true;
+            trainerList.Location = new Point(189, 167);
+            trainerList.Name = "trainerList";
+            trainerList.Size = new Size(180, 36);
+            trainerList.TabIndex = 14;
+            // 
             // label2
             // 
             label2.Anchor = AnchorStyles.None;
             label2.AutoSize = true;
-            label2.Location = new Point(336, 59);
+            label2.Location = new Point(336, 46);
             label2.Name = "label2";
             label2.Size = new Size(128, 20);
             label2.TabIndex = 3;
@@ -174,27 +201,28 @@
             tableLayoutPanel3.Controls.Add(cancelBtn, 1, 0);
             tableLayoutPanel3.Controls.Add(updateBtn, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
-            tableLayoutPanel3.Location = new Point(211, 313);
+            tableLayoutPanel3.Location = new Point(211, 340);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 1;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel3.Size = new Size(378, 134);
+            tableLayoutPanel3.Size = new Size(378, 107);
             tableLayoutPanel3.TabIndex = 5;
             // 
             // cancelBtn
             // 
             cancelBtn.Anchor = AnchorStyles.None;
-            cancelBtn.Location = new Point(192, 43);
+            cancelBtn.Location = new Point(192, 30);
             cancelBtn.Name = "cancelBtn";
             cancelBtn.Size = new Size(183, 47);
             cancelBtn.TabIndex = 5;
             cancelBtn.Text = "Cancel";
             cancelBtn.UseVisualStyleBackColor = true;
+            cancelBtn.Click += cancelBtn_Click;
             // 
             // updateBtn
             // 
             updateBtn.Anchor = AnchorStyles.None;
-            updateBtn.Location = new Point(3, 43);
+            updateBtn.Location = new Point(3, 30);
             updateBtn.Name = "updateBtn";
             updateBtn.Size = new Size(183, 47);
             updateBtn.TabIndex = 4;
@@ -224,16 +252,18 @@
 
         private TableLayoutPanel tableLayoutPanel1;
         private FlowLayoutPanel flowLayoutPanel1;
-        private TableLayoutPanel tableLayoutPanel2;
-        private Label label5;
-        private Label label4;
-        private TextBox titleBx;
-        private Label label1;
-        private TextBox feeBx;
-        private TextBox descriptionBx;
         private Label label2;
         private TableLayoutPanel tableLayoutPanel3;
         private Button cancelBtn;
         private Button updateBtn;
+        private TableLayoutPanel tableLayoutPanel2;
+        private Label label3;
+        private TextBox feeBx;
+        private Label label5;
+        private Label label4;
+        private TextBox titleBx;
+        private Label label1;
+        private TextBox descriptionBx;
+        private ComboBox trainerList;
     }
 }

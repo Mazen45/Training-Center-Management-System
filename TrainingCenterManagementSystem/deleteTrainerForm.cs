@@ -20,9 +20,9 @@ namespace TrainingCenterManagementSystem
                 deleteTrainerList.DataSource = deleteList;
 
             }
-            catch
+            catch (Exception ex)
             {
-
+                MessageBox.Show(ex.Message);
             }
 
         }
