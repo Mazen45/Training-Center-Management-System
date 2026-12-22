@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
-namespace TrainingCenterManagementSystem
+namespace TrainingCenterManagementSystem.Models
 {
     public class Secretary: User
     {

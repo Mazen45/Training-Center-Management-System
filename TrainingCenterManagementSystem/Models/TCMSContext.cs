@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-namespace TrainingCenterManagementSystem
+namespace TrainingCenterManagementSystem.Models
 {
 
     public class TCMSContext : DbContext

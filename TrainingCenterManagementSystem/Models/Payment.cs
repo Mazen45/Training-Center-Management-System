@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace TrainingCenterManagementSystem
+namespace TrainingCenterManagementSystem.Models
 {
     public class Payment
     {

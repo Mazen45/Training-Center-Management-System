@@ -1,3 +1,5 @@
+using TrainingCenterManagementSystem.Models;
+
 namespace TrainingCenterManagementSystem
 {
     public partial class loginForm : Form

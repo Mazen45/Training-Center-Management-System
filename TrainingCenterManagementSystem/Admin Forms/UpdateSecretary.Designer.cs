@@ -1,4 +1,6 @@
-﻿namespace TrainingCenterManagementSystem
+﻿using TrainingCenterManagementSystem.Models;
+
+namespace TrainingCenterManagementSystem
 {
     partial class UpdateSecretary
     {
