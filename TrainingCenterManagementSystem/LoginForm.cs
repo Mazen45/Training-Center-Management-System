@@ -31,15 +31,35 @@ namespace TrainingCenterManagementSystem
                 admin.FormClosed += (s, args) => { usernameBx.Text = ""; pswdBx.Text = ""; rdoAdmin.Checked = false; this.Show(); };
                 admin.Show();
                 this.Hide();
-                
-            }else if (true) //TO DO: Get secretary credentials from db
-            {
 
             }
             else
             {
-                MessageBox.Show("Invalid Credentials. Please check your username and password.", "Login Failed");
+                try
+                {
+                    TCMSContext ctx = new TCMSContext();
+                    bool exists = ctx.Secretaries.Any(s => s.Name == usernameBx.Text && s.Password == pswdBx.Text);
+                    if (exists && rdoSecretary.Checked)
+                    {
+                        SecretaryForm secForm = new SecretaryForm();
+                        secForm.FormClosed += (s, args) => { usernameBx.Text = ""; pswdBx.Text = ""; rdoAdmin.Checked = false; this.Show(); };
+                        secForm.Show();
+                        this.Hide();
+
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid Credentials. Please check your username and password.", "Login Failed");
+
+                    }
             }
+                catch(Exception ex)
+                {
+                MessageBox.Show("An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+
+        }
         }
          
 

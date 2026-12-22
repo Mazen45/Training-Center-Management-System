@@ -784,6 +784,7 @@
             logoutBtn.TabIndex = 9;
             logoutBtn.Text = "Logout";
             logoutBtn.UseVisualStyleBackColor = true;
+            logoutBtn.Click += logoutBtn_Click;
             // 
             // SecretaryForm
             // 
