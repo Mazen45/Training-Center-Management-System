@@ -31,6 +31,7 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             tableLayoutPanel2 = new TableLayoutPanel();
+            salaryBx = new TextBox();
             label5 = new Label();
             label4 = new Label();
             nameBx = new TextBox();
@@ -40,7 +41,6 @@
             tableLayoutPanel3 = new TableLayoutPanel();
             cancelBtn = new Button();
             addTrainerBtn = new Button();
-            salaryBx = new TextBox();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -99,15 +99,23 @@
             tableLayoutPanel2.Size = new Size(372, 159);
             tableLayoutPanel2.TabIndex = 4;
             // 
+            // salaryBx
+            // 
+            salaryBx.Location = new Point(189, 109);
+            salaryBx.Multiline = true;
+            salaryBx.Name = "salaryBx";
+            salaryBx.Size = new Size(180, 47);
+            salaryBx.TabIndex = 12;
+            // 
             // label5
             // 
             label5.Anchor = AnchorStyles.Left;
             label5.AutoSize = true;
             label5.Location = new Point(3, 69);
             label5.Name = "label5";
-            label5.Size = new Size(62, 20);
+            label5.Size = new Size(85, 20);
             label5.TabIndex = 11;
-            label5.Text = "Address";
+            label5.Text = "Description";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
@@ -116,9 +124,9 @@
             label4.AutoSize = true;
             label4.Location = new Point(3, 16);
             label4.Name = "label4";
-            label4.Size = new Size(49, 20);
+            label4.Size = new Size(87, 20);
             label4.TabIndex = 6;
-            label4.Text = "Name";
+            label4.Text = "Course Title";
             label4.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // nameBx
@@ -135,9 +143,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(3, 122);
             label1.Name = "label1";
-            label1.Size = new Size(49, 20);
+            label1.Size = new Size(32, 20);
             label1.TabIndex = 2;
-            label1.Text = "Salary";
+            label1.Text = "Fee";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // addressBx
@@ -193,14 +201,6 @@
             addTrainerBtn.Text = "Add Trainer";
             addTrainerBtn.UseVisualStyleBackColor = true;
             addTrainerBtn.Click += addTrainerBtn_Click;
-            // 
-            // salaryBx
-            // 
-            salaryBx.Location = new Point(189, 109);
-            salaryBx.Multiline = true;
-            salaryBx.Name = "salaryBx";
-            salaryBx.Size = new Size(180, 47);
-            salaryBx.TabIndex = 12;
             // 
             // addTrainerForm
             // 

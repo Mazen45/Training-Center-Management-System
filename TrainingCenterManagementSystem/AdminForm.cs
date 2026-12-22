@@ -80,12 +80,17 @@ namespace TrainingCenterManagementSystem
 
         private void deleteTrainerBtn_Click(object sender, EventArgs e)
         {
-
+            Helpers.openForm(this, new deleteTrainerForm());
         }
 
         private void searchForATrainerBtn_Click(object sender, EventArgs e)
         {
             Helpers.openForm(this, new Search());
+        }
+
+        private void addCourseBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new addCourseForm());
         }
     }
 }

@@ -73,6 +73,7 @@
             CloseBtn.TabIndex = 1;
             CloseBtn.Text = "Close";
             CloseBtn.UseVisualStyleBackColor = true;
+            CloseBtn.Click += CloseBtn_Click;
             // 
             // showSearchedTrainers
             // 

@@ -43,7 +43,12 @@ namespace TrainingCenterManagementSystem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TrainerId")
+                        .HasColumnType("int");
+
                     b.HasKey("CourseId");
+
+                    b.HasIndex("TrainerId");
 
                     b.ToTable("Courses");
                 });
@@ -168,6 +173,18 @@ namespace TrainingCenterManagementSystem.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.ToTable("Trainers");
+                });
+
+            modelBuilder.Entity("TrainingCenterManagementSystem.Course", b =>
+                {
+                    b.HasOne("TrainingCenterManagementSystem.Trainer", null)
+                        .WithMany("Courses")
+                        .HasForeignKey("TrainerId");
+                });
+
+            modelBuilder.Entity("TrainingCenterManagementSystem.Trainer", b =>
+                {
+                    b.Navigation("Courses");
                 });
 #pragma warning restore 612, 618
         }

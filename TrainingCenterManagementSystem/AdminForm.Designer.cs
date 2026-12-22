@@ -326,6 +326,7 @@
             addCourseBtn.TabIndex = 5;
             addCourseBtn.Text = "Add New Course";
             addCourseBtn.UseVisualStyleBackColor = true;
+            addCourseBtn.Click += addCourseBtn_Click;
             // 
             // updateCourseBtn
             // 

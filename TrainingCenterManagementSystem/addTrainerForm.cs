@@ -33,7 +33,7 @@ namespace TrainingCenterManagementSystem
             }
             catch (Exception ex)
             {
-
+                MessageBox.Show("An unexpected error occurred.");
             }
         }
     }

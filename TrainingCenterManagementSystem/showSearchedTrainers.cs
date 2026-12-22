@@ -15,5 +15,10 @@ namespace TrainingCenterManagementSystem
             InitializeComponent();
             trainersDisplay.DataSource = trainers;
         }
+
+        private void CloseBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
