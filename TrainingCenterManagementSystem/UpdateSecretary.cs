@@ -48,10 +48,8 @@ namespace TrainingCenterManagementSystem
                 //Get the selected Secretary username and pass the secretary object to the update form 
                 TCMSContext ctx = new TCMSContext();
                 Secretary s = ctx.Secretaries.Where(sec => sec.Username == updateList.SelectedItem.ToString()).Single();
-                updateSecretaryInfo usi = new updateSecretaryInfo(s);
-                usi.FormClosed += (s, args) => this.Show();
-                usi.Show();
-                this.Hide();
+                Helpers.openForm(this, new updateSecretaryInfo(s));
+
 
             }
             catch (Exception ex)
