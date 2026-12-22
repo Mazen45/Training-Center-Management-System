@@ -10,33 +10,35 @@ namespace TrainingCenterManagementSystem
 {
     public partial class updateCourseInfoForm : Form
     {
-        Course updatedCourse;
+        Course course;
         public updateCourseInfoForm(Course c)
         {
             InitializeComponent();
-            updatedCourse = c;
+            course = c;
 
             //Show current data of the selected Course
             titleBx.Text = c.Title;
-            addressBx.Text = c.Description;
-            FeeBx.Text = c.Fee;
+            descriptionBx.Text = c.Description;
+            feeBx.Text = c.Fee.ToString();
         }
 
-        private void updateBtn_Click(object sender, EventArgs e)
+
+
+        private void updateBtn_Click_1(object sender, EventArgs e)
         {
             try
             {
 
                 //Update the selected secretary
                 TCMSContext ctx = new TCMSContext();
-                Secretary updatedSec = ctx.Secretaries.Single(s => s.Username == secretary.Username);
+                Course updatedCourse = ctx.Courses.Single(c => c.Title == course.Title);
 
-                updatedSec.Name = titleBx.Text;
-                updatedSec.Address = addressBx.Text;
-                updatedSec.Username = secretaryUsername.Text;
-                updatedSec.Password = secretaryPswd.Text;
+                updatedCourse.Title = titleBx.Text;
+                updatedCourse.Description = descriptionBx.Text;
+                updatedCourse.Fee = Decimal.Parse(feeBx.Text);
+                
                 ctx.SaveChanges();
-                MessageBox.Show("Account Updated Successfully.", "Update Secretary Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Course Updated Successfully.", "Update Course Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
 
 

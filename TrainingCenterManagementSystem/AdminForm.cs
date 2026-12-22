@@ -92,5 +92,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new addCourseForm());
         }
+
+        private void updateCourseBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new updateCourse());
+        }
     }
 }

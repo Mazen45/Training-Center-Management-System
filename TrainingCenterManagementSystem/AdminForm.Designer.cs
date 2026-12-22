@@ -337,6 +337,7 @@
             updateCourseBtn.TabIndex = 3;
             updateCourseBtn.Text = "Update Course Information";
             updateCourseBtn.UseVisualStyleBackColor = true;
+            updateCourseBtn.Click += updateCourseBtn_Click;
             // 
             // deleteCourseBtn
             // 

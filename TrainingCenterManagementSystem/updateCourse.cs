@@ -13,6 +13,17 @@ namespace TrainingCenterManagementSystem
         public updateCourse()
         {
             InitializeComponent();
+            try
+            {
+                TCMSContext ctx = new TCMSContext();
+                var courses = ctx.Courses.Select(s => s.Title).ToList();
+                updateList.DataSource = courses;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("UpdateCourses: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
         }
 
         private void updateBtn_Click(object sender, EventArgs e)
@@ -23,8 +34,16 @@ namespace TrainingCenterManagementSystem
 
                 TCMSContext ctx = new TCMSContext();
                 Course c = ctx.Courses.Where(sec => sec.Title == updateList.SelectedItem.ToString()).Single();
-                Helpers.openForm(this, new updateCourseInfoForm(c));
+                updateCourseInfoForm cform = new updateCourseInfoForm(c);
+                cform.FormClosed += (s, args) =>
+                {
+                    updateList.DataSource = ctx.Courses.Select(c => c.Title).ToList();
 
+                };
+                Helpers.openForm(this, cform);
+
+
+                ;
 
             }
             catch (Exception ex)
@@ -32,6 +51,11 @@ namespace TrainingCenterManagementSystem
                 MessageBox.Show("UpdateSecretary: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        }
+
+        private void cancelBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -35,12 +35,12 @@
             label4 = new Label();
             titleBx = new TextBox();
             label1 = new Label();
-            secretaryUsername = new TextBox();
-            addressBx = new TextBox();
+            feeBx = new TextBox();
+            descriptionBx = new TextBox();
             label2 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
             cancelBtn = new Button();
-            updateSecretaryBtn = new Button();
+            updateBtn = new Button();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -88,8 +88,8 @@
             tableLayoutPanel2.Controls.Add(label4, 0, 0);
             tableLayoutPanel2.Controls.Add(titleBx, 1, 0);
             tableLayoutPanel2.Controls.Add(label1, 0, 2);
-            tableLayoutPanel2.Controls.Add(secretaryUsername, 1, 2);
-            tableLayoutPanel2.Controls.Add(addressBx, 1, 1);
+            tableLayoutPanel2.Controls.Add(feeBx, 1, 2);
+            tableLayoutPanel2.Controls.Add(descriptionBx, 1, 1);
             tableLayoutPanel2.Location = new Point(3, 3);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
@@ -105,9 +105,9 @@
             label5.AutoSize = true;
             label5.Location = new Point(3, 69);
             label5.Name = "label5";
-            label5.Size = new Size(62, 20);
+            label5.Size = new Size(134, 20);
             label5.TabIndex = 11;
-            label5.Text = "Address";
+            label5.Text = "Course Description";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
@@ -135,26 +135,26 @@
             label1.AutoSize = true;
             label1.Location = new Point(3, 122);
             label1.Name = "label1";
-            label1.Size = new Size(75, 20);
+            label1.Size = new Size(32, 20);
             label1.TabIndex = 2;
-            label1.Text = "Username";
+            label1.Text = "Fee";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // secretaryUsername
+            // feeBx
             // 
-            secretaryUsername.Location = new Point(189, 109);
-            secretaryUsername.Multiline = true;
-            secretaryUsername.Name = "secretaryUsername";
-            secretaryUsername.Size = new Size(180, 47);
-            secretaryUsername.TabIndex = 9;
+            feeBx.Location = new Point(189, 109);
+            feeBx.Multiline = true;
+            feeBx.Name = "feeBx";
+            feeBx.Size = new Size(180, 47);
+            feeBx.TabIndex = 9;
             // 
-            // addressBx
+            // descriptionBx
             // 
-            addressBx.Location = new Point(189, 56);
-            addressBx.Multiline = true;
-            addressBx.Name = "addressBx";
-            addressBx.Size = new Size(180, 47);
-            addressBx.TabIndex = 10;
+            descriptionBx.Location = new Point(189, 56);
+            descriptionBx.Multiline = true;
+            descriptionBx.Name = "descriptionBx";
+            descriptionBx.Size = new Size(180, 47);
+            descriptionBx.TabIndex = 10;
             // 
             // label2
             // 
@@ -172,7 +172,7 @@
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.Controls.Add(cancelBtn, 1, 0);
-            tableLayoutPanel3.Controls.Add(updateSecretaryBtn, 0, 0);
+            tableLayoutPanel3.Controls.Add(updateBtn, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(211, 313);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -191,15 +191,16 @@
             cancelBtn.Text = "Cancel";
             cancelBtn.UseVisualStyleBackColor = true;
             // 
-            // updateSecretaryBtn
+            // updateBtn
             // 
-            updateSecretaryBtn.Anchor = AnchorStyles.None;
-            updateSecretaryBtn.Location = new Point(3, 43);
-            updateSecretaryBtn.Name = "updateSecretaryBtn";
-            updateSecretaryBtn.Size = new Size(183, 47);
-            updateSecretaryBtn.TabIndex = 4;
-            updateSecretaryBtn.Text = "Update";
-            updateSecretaryBtn.UseVisualStyleBackColor = true;
+            updateBtn.Anchor = AnchorStyles.None;
+            updateBtn.Location = new Point(3, 43);
+            updateBtn.Name = "updateBtn";
+            updateBtn.Size = new Size(183, 47);
+            updateBtn.TabIndex = 4;
+            updateBtn.Text = "Update";
+            updateBtn.UseVisualStyleBackColor = true;
+            updateBtn.Click += updateBtn_Click_1;
             // 
             // updateCourseInfoForm
             // 
@@ -228,11 +229,11 @@
         private Label label4;
         private TextBox titleBx;
         private Label label1;
-        private TextBox secretaryUsername;
-        private TextBox addressBx;
+        private TextBox feeBx;
+        private TextBox descriptionBx;
         private Label label2;
         private TableLayoutPanel tableLayoutPanel3;
         private Button cancelBtn;
-        private Button updateSecretaryBtn;
+        private Button updateBtn;
     }
 }

@@ -18,22 +18,35 @@ namespace TrainingCenterManagementSystem
 
         private void addCourseBtn_Click(object sender, EventArgs e)
         {
-            TCMSContext ctx = new TCMSContext();
             try
             {
-                ctx.Courses.Add(new Course()
+                //Course title cannot be redundant.
+                TCMSContext ctx = new TCMSContext();
+                Course newCourse = new Course()
                 {
                     Title = titleBx.Text,
                     Description = descriptionBx.Text,
                     Fee = Decimal.Parse(feeBx.Text)
-                });
-                ctx.SaveChanges();
-                MessageBox.Show("Course Added Successfully.", "Add New Course", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Close();
+                };
+                bool courseExists = ctx.Courses.Select(c => c.Title).Contains(newCourse.Title);
+                if (courseExists)
+                {
+                    MessageBox.Show("This Course Already Exists",
+                        "Invalid Username", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+                else
+                {
+                    ctx.Courses.Add(newCourse);
+                    ctx.SaveChanges();
+                    MessageBox.Show("Course Added Successfully.", "Add New Account", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    this.Close();
+
+                }
+
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.InnerException.Message,"An unexpected error occurred.");
+                MessageBox.Show("An unexpected error occurred.");
             }
         }
 
