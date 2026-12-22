@@ -113,9 +113,9 @@
             label5.AutoSize = true;
             label5.Location = new Point(3, 69);
             label5.Name = "label5";
-            label5.Size = new Size(85, 20);
+            label5.Size = new Size(62, 20);
             label5.TabIndex = 11;
-            label5.Text = "Description";
+            label5.Text = "Address";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
@@ -124,9 +124,9 @@
             label4.AutoSize = true;
             label4.Location = new Point(3, 16);
             label4.Name = "label4";
-            label4.Size = new Size(87, 20);
+            label4.Size = new Size(49, 20);
             label4.TabIndex = 6;
-            label4.Text = "Course Title";
+            label4.Text = "Name";
             label4.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // nameBx
@@ -143,9 +143,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(3, 122);
             label1.Name = "label1";
-            label1.Size = new Size(32, 20);
+            label1.Size = new Size(49, 20);
             label1.TabIndex = 2;
-            label1.Text = "Fee";
+            label1.Text = "Salary";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // addressBx

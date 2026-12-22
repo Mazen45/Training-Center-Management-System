@@ -12,6 +12,10 @@ namespace TrainingCenterManagementSystem
         public string Description { get; set; }
         public decimal Fee { get; set; }
 
+        //Navigation Propery, 
+        public int trainerId { get; set; }
+        public Trainer Trainer { get; set; }
+
 
 
     }

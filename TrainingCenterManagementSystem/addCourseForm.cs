@@ -14,6 +14,19 @@ namespace TrainingCenterManagementSystem
         public addCourseForm()
         {
             InitializeComponent();
+            try
+            {
+                TCMSContext ctx = new TCMSContext();
+                trainerList.DisplayMember = "Name";
+                trainerList.ValueMember = "Id";
+                trainerList.DataSource = ctx.Trainers.ToList();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("AddCourse: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
         }
 
         private void addCourseBtn_Click(object sender, EventArgs e)
@@ -26,13 +39,15 @@ namespace TrainingCenterManagementSystem
                 {
                     Title = titleBx.Text,
                     Description = descriptionBx.Text,
-                    Fee = Decimal.Parse(feeBx.Text)
+                    Fee = Decimal.Parse(feeBx.Text),
+                    trainerId = (int)trainerList.SelectedValue!
+
                 };
                 bool courseExists = ctx.Courses.Select(c => c.Title).Contains(newCourse.Title);
                 if (courseExists)
                 {
                     MessageBox.Show("This Course Already Exists",
-                        "Invalid Username", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
                 else
                 {

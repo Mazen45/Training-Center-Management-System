@@ -43,7 +43,7 @@ namespace TrainingCenterManagementSystem
                 Helpers.openForm(this, cform);
 
 
-                ;
+                
 
             }
             catch (Exception ex)
