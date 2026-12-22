@@ -248,6 +248,7 @@
             deleteTrainerBtn.TabIndex = 4;
             deleteTrainerBtn.Text = "Delete A Trainer";
             deleteTrainerBtn.UseVisualStyleBackColor = true;
+            deleteTrainerBtn.Click += deleteTrainerBtn_Click;
             // 
             // searchForATrainerBtn
             // 
@@ -258,6 +259,7 @@
             searchForATrainerBtn.TabIndex = 6;
             searchForATrainerBtn.Text = "Search";
             searchForATrainerBtn.UseVisualStyleBackColor = true;
+            searchForATrainerBtn.Click += searchForATrainerBtn_Click;
             // 
             // displayTrainerCoursesBtn
             // 
