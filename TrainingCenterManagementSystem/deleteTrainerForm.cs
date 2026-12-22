@@ -16,8 +16,7 @@ namespace TrainingCenterManagementSystem
             try
             {
                 TCMSContext ctx = new TCMSContext();
-                var deleteList = ctx.Trainers.Select(t => t).ToList();
-                deleteTrainerList.DataSource = deleteList;
+                deleteTrainerList.DataSource = ctx.Trainers.ToList();
 
             }
             catch (Exception ex)

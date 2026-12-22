@@ -102,5 +102,21 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new DeleteCourseForm());
         }
+
+        private void searchCourseBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new SearchForCourse());
+        }
+
+        private void displayCourses_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new displayAllCourses());
+
+        }
+
+        private void displayTrainerCoursesBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new selectTrainer());
+        }
     }
 }

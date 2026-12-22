@@ -270,6 +270,7 @@
             displayTrainerCoursesBtn.TabIndex = 7;
             displayTrainerCoursesBtn.Text = "Display Trainer Courses";
             displayTrainerCoursesBtn.UseVisualStyleBackColor = true;
+            displayTrainerCoursesBtn.Click += displayTrainerCoursesBtn_Click;
             // 
             // manageCourses
             // 
@@ -359,6 +360,7 @@
             searchCourseBtn.TabIndex = 6;
             searchCourseBtn.Text = "Search";
             searchCourseBtn.UseVisualStyleBackColor = true;
+            searchCourseBtn.Click += searchCourseBtn_Click;
             // 
             // displayCourses
             // 
@@ -369,6 +371,7 @@
             displayCourses.TabIndex = 7;
             displayCourses.Text = "Display All Courses";
             displayCourses.UseVisualStyleBackColor = true;
+            displayCourses.Click += displayCourses_Click;
             // 
             // reportsTab
             // 
