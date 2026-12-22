@@ -100,6 +100,7 @@
             cancelBtn.TabIndex = 3;
             cancelBtn.Text = "Cancel";
             cancelBtn.UseVisualStyleBackColor = true;
+            cancelBtn.Click += cancelBtn_Click;
             // 
             // updateBtn
             // 
@@ -115,6 +116,7 @@
             // 
             // updateList
             // 
+            updateList.DisplayMember = "Name";
             updateList.Dock = DockStyle.Fill;
             updateList.DropDownStyle = ComboBoxStyle.DropDownList;
             updateList.DropDownWidth = 300;
