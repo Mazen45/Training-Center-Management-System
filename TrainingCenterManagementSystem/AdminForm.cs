@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using static Azure.Core.HttpHeader;
 
 namespace TrainingCenterManagementSystem
 {
@@ -58,6 +59,23 @@ namespace TrainingCenterManagementSystem
             this.Hide();
             displayForm.Show();
 
+        }
+
+        private void addTrainerBtn_Click(object sender, EventArgs e)
+        {
+            addTrainerForm addTrainerForm = new addTrainerForm();
+            addTrainerForm.FormClosed += (s, args) => this.Show();
+            this.Hide();
+            addTrainerForm.Show();
+
+        }
+
+        private void updateTrainerBtn_Click(object sender, EventArgs e)
+        {
+            updateTrainer updateTrainerForm = new updateTrainer();
+            updateTrainerForm.FormClosed += (s, args) => this.Show();
+            this.Hide();
+            updateTrainerForm.Show();
         }
     }
 }

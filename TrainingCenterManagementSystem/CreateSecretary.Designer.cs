@@ -235,7 +235,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(tableLayoutPanel1);
             Name = "CreateSecretary";
-            Text = "Create New Secretary";
+            Text = "Create New Secretary Account";
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             flowLayoutPanel1.ResumeLayout(false);

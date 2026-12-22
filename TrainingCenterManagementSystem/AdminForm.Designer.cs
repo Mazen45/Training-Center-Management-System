@@ -226,6 +226,7 @@
             addTrainerBtn.TabIndex = 5;
             addTrainerBtn.Text = "Add New Trainer";
             addTrainerBtn.UseVisualStyleBackColor = true;
+            addTrainerBtn.Click += addTrainerBtn_Click;
             // 
             // updateTrainerBtn
             // 
@@ -236,6 +237,7 @@
             updateTrainerBtn.TabIndex = 3;
             updateTrainerBtn.Text = "Update Trainer Information";
             updateTrainerBtn.UseVisualStyleBackColor = true;
+            updateTrainerBtn.Click += updateTrainerBtn_Click;
             // 
             // deleteTrainerBtn
             // 
@@ -495,9 +497,9 @@
             // 
             logoutBtn.Anchor = AnchorStyles.Right;
             logoutBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            logoutBtn.Location = new Point(789, 12);
+            logoutBtn.Location = new Point(794, 0);
             logoutBtn.Name = "logoutBtn";
-            logoutBtn.Size = new Size(100, 35);
+            logoutBtn.Size = new Size(100, 47);
             logoutBtn.TabIndex = 7;
             logoutBtn.Text = "Logout";
             logoutBtn.UseVisualStyleBackColor = true;

@@ -35,8 +35,9 @@ namespace TrainingCenterManagementSystem
             }
             else
             {
-                try
+                try 
                 {
+                    //Check if the entered username and password match secretary credentials in the database.
                     TCMSContext ctx = new TCMSContext();
                     bool exists = ctx.Secretaries.Any(s => s.Name == usernameBx.Text && s.Password == pswdBx.Text);
                     if (exists && rdoSecretary.Checked)
