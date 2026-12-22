@@ -61,7 +61,7 @@ namespace TrainingCenterManagementSystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show("UpdateSecretary: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("UpdateTrainer: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
         }

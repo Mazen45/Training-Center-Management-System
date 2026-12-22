@@ -40,7 +40,7 @@
             label2 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
             cancelBtn = new Button();
-            updateSecretaryBtn = new Button();
+            updateTrainerBtn = new Button();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -172,7 +172,7 @@
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.Controls.Add(cancelBtn, 1, 0);
-            tableLayoutPanel3.Controls.Add(updateSecretaryBtn, 0, 0);
+            tableLayoutPanel3.Controls.Add(updateTrainerBtn, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(211, 313);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -190,17 +190,18 @@
             cancelBtn.TabIndex = 5;
             cancelBtn.Text = "Cancel";
             cancelBtn.UseVisualStyleBackColor = true;
+            cancelBtn.Click += cancelBtn_Click;
             // 
-            // updateSecretaryBtn
+            // updateTrainerBtn
             // 
-            updateSecretaryBtn.Anchor = AnchorStyles.None;
-            updateSecretaryBtn.Location = new Point(3, 43);
-            updateSecretaryBtn.Name = "updateSecretaryBtn";
-            updateSecretaryBtn.Size = new Size(183, 47);
-            updateSecretaryBtn.TabIndex = 4;
-            updateSecretaryBtn.Text = "Update";
-            updateSecretaryBtn.UseVisualStyleBackColor = true;
-            updateSecretaryBtn.Click += updateSecretaryBtn_Click;
+            updateTrainerBtn.Anchor = AnchorStyles.None;
+            updateTrainerBtn.Location = new Point(3, 43);
+            updateTrainerBtn.Name = "updateTrainerBtn";
+            updateTrainerBtn.Size = new Size(183, 47);
+            updateTrainerBtn.TabIndex = 4;
+            updateTrainerBtn.Text = "Update";
+            updateTrainerBtn.UseVisualStyleBackColor = true;
+            updateTrainerBtn.Click += updateTrainerBtn_Click_1;
             // 
             // updateTrainerInfo
             // 
@@ -234,6 +235,6 @@
         private Label label2;
         private TableLayoutPanel tableLayoutPanel3;
         private Button cancelBtn;
-        private Button updateSecretaryBtn;
+        private Button updateTrainerBtn;
     }
 }

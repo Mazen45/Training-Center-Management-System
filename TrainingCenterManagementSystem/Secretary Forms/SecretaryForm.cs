@@ -30,5 +30,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new addTraineeForm());
         }
+
+        private void updateTraineeInfoBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new updateTraineeSelection());
+        }
     }
 }

@@ -521,6 +521,7 @@
             updateTraineeInfoBtn.TabIndex = 8;
             updateTraineeInfoBtn.Text = "Update Trainee Information";
             updateTraineeInfoBtn.UseVisualStyleBackColor = true;
+            updateTraineeInfoBtn.Click += updateTraineeInfoBtn_Click;
             // 
             // searchTraineeBtn
             // 

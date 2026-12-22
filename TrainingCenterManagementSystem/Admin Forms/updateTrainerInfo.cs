@@ -23,7 +23,9 @@ namespace TrainingCenterManagementSystem
 
         }
 
-        private void updateSecretaryBtn_Click(object sender, EventArgs e)
+
+
+        private void updateTrainerBtn_Click_1(object sender, EventArgs e)
         {
 
             try
@@ -47,7 +49,11 @@ namespace TrainingCenterManagementSystem
                 MessageBox.Show("UpdateTrainerInfo: An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        }
 
+        private void cancelBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
