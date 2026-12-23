@@ -71,5 +71,10 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
         {
             this.Close();
         }
+
+        private void traineeList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

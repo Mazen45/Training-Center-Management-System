@@ -315,6 +315,7 @@
             assignTraineeToGroupBtn.TabIndex = 9;
             assignTraineeToGroupBtn.Text = "Assign Trainee To Group";
             assignTraineeToGroupBtn.UseVisualStyleBackColor = true;
+            assignTraineeToGroupBtn.Click += assignTraineeToGroupBtn_Click;
             // 
             // removeTraineeFromGroupBtn
             // 

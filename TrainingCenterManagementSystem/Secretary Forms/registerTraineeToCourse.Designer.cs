@@ -32,9 +32,9 @@
             label3 = new Label();
             tableLayoutPanel2 = new TableLayoutPanel();
             courseList = new ComboBox();
-            label1 = new Label();
             label2 = new Label();
             traineeList = new ComboBox();
+            label1 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
             backBtn = new Button();
             registerBtn = new Button();
@@ -103,16 +103,6 @@
             courseList.Size = new Size(244, 36);
             courseList.TabIndex = 4;
             // 
-            // label1
-            // 
-            label1.Anchor = AnchorStyles.Left;
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 11);
-            label1.Name = "label1";
-            label1.Size = new Size(115, 20);
-            label1.TabIndex = 0;
-            label1.Text = "Select A Trainee";
-            // 
             // label2
             // 
             label2.Anchor = AnchorStyles.Left;
@@ -133,6 +123,17 @@
             traineeList.Name = "traineeList";
             traineeList.Size = new Size(244, 36);
             traineeList.TabIndex = 3;
+            traineeList.SelectedIndexChanged += traineeList_SelectedIndexChanged;
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Left;
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 11);
+            label1.Name = "label1";
+            label1.Size = new Size(115, 20);
+            label1.TabIndex = 0;
+            label1.Text = "Select A Trainee";
             // 
             // tableLayoutPanel3
             // 

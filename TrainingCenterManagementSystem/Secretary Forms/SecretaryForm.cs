@@ -75,5 +75,11 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new displayUnassignedTrainees());
         }
+
+        private void assignTraineeToGroupBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new assignTraineeToGroup());
+
+        }
     }
 }
