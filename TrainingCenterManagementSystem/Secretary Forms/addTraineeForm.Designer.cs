@@ -71,9 +71,9 @@
             flowLayoutPanel1.Anchor = AnchorStyles.None;
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(tableLayoutPanel2);
-            flowLayoutPanel1.Location = new Point(211, 142);
+            flowLayoutPanel1.Location = new Point(270, 142);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(378, 165);
+            flowLayoutPanel1.Size = new Size(260, 165);
             flowLayoutPanel1.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -82,8 +82,8 @@
             tableLayoutPanel2.AutoSize = true;
             tableLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tableLayoutPanel2.ColumnCount = 2;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel2.Controls.Add(phoneBx, 1, 2);
             tableLayoutPanel2.Controls.Add(label5, 0, 1);
             tableLayoutPanel2.Controls.Add(label4, 0, 0);
@@ -93,15 +93,15 @@
             tableLayoutPanel2.Location = new Point(3, 3);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.Size = new Size(372, 159);
+            tableLayoutPanel2.RowStyles.Add(new RowStyle());
+            tableLayoutPanel2.RowStyles.Add(new RowStyle());
+            tableLayoutPanel2.RowStyles.Add(new RowStyle());
+            tableLayoutPanel2.Size = new Size(254, 159);
             tableLayoutPanel2.TabIndex = 4;
             // 
             // phoneBx
             // 
-            phoneBx.Location = new Point(189, 109);
+            phoneBx.Location = new Point(71, 109);
             phoneBx.Multiline = true;
             phoneBx.Name = "phoneBx";
             phoneBx.Size = new Size(180, 47);
@@ -131,7 +131,7 @@
             // 
             // nameBx
             // 
-            nameBx.Location = new Point(189, 3);
+            nameBx.Location = new Point(71, 3);
             nameBx.Multiline = true;
             nameBx.Name = "nameBx";
             nameBx.Size = new Size(180, 47);
@@ -150,7 +150,7 @@
             // 
             // addressBx
             // 
-            addressBx.Location = new Point(189, 56);
+            addressBx.Location = new Point(71, 56);
             addressBx.Multiline = true;
             addressBx.Name = "addressBx";
             addressBx.Size = new Size(180, 47);

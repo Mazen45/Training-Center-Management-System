@@ -674,6 +674,7 @@
             registerTraineeBtn.TabIndex = 7;
             registerTraineeBtn.Text = "Register Trainee";
             registerTraineeBtn.UseVisualStyleBackColor = true;
+            registerTraineeBtn.Click += registerTraineeBtn_Click;
             // 
             // secTraineesPerCourseBtn
             // 

@@ -71,9 +71,9 @@
             flowLayoutPanel1.Anchor = AnchorStyles.None;
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(tableLayoutPanel2);
-            flowLayoutPanel1.Location = new Point(211, 142);
+            flowLayoutPanel1.Location = new Point(274, 142);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(378, 165);
+            flowLayoutPanel1.Size = new Size(252, 165);
             flowLayoutPanel1.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -82,8 +82,8 @@
             tableLayoutPanel2.AutoSize = true;
             tableLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tableLayoutPanel2.ColumnCount = 2;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel2.Controls.Add(label5, 0, 1);
             tableLayoutPanel2.Controls.Add(label4, 0, 0);
             tableLayoutPanel2.Controls.Add(timeBx, 1, 0);
@@ -93,10 +93,10 @@
             tableLayoutPanel2.Location = new Point(3, 3);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 3;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.Size = new Size(372, 159);
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel2.Size = new Size(246, 159);
             tableLayoutPanel2.TabIndex = 4;
             // 
             // label5
@@ -123,7 +123,7 @@
             // 
             // timeBx
             // 
-            timeBx.Location = new Point(189, 3);
+            timeBx.Location = new Point(63, 3);
             timeBx.Multiline = true;
             timeBx.Name = "timeBx";
             timeBx.Size = new Size(180, 47);
@@ -131,7 +131,7 @@
             // 
             // roomBx
             // 
-            roomBx.Location = new Point(189, 56);
+            roomBx.Location = new Point(63, 56);
             roomBx.Multiline = true;
             roomBx.Name = "roomBx";
             roomBx.Size = new Size(180, 47);
@@ -154,7 +154,7 @@
             courseList.DisplayMember = "Name";
             courseList.Font = new Font("Segoe UI", 12F);
             courseList.FormattingEnabled = true;
-            courseList.Location = new Point(189, 114);
+            courseList.Location = new Point(63, 114);
             courseList.Name = "courseList";
             courseList.Size = new Size(180, 36);
             courseList.TabIndex = 14;

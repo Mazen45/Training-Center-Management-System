@@ -60,5 +60,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new displayCourseGroupsSelection());
         }
+
+        private void registerTraineeBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new registerTraineeToCourse());
+        }
     }
 }

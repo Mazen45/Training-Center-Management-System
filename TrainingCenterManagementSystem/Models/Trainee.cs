@@ -7,8 +7,15 @@ namespace TrainingCenterManagementSystem.Models
     public class Trainee: User
     {
 
-        public string Phone { get; set;}
+        public string? Phone { get; set;}
+        
+        //Navigation Properties
         public int CourseId { get; set; }
-        public ICollection<Course> Courses { get; set; }
+        public ICollection<Course>? Courses { get; set; }
+
+        public int RegistrationId { get; set; }
+        public ICollection<Registration>? Registrations { get; set;}
+
+
     }
 }

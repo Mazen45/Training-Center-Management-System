@@ -22,7 +22,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                     Course = g.Course.Title,
                     TrainingGroup = g.TrainingGroupId, 
                     Duration = g.Time,
-                    Room = g.Room
+                    g.Room
 
                 }).ToList();
 

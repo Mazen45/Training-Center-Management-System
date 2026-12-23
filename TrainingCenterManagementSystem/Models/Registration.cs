@@ -10,5 +10,13 @@ namespace TrainingCenterManagementSystem.Models
         public int Id { get; set; }
         public DateTime RegistrationDate  { get; set; }
         public double? Result { get; set; }
+
+
+        //Navigation Properties
+        public int TraineeId { get; set; }
+        public Trainee? Trainee { get; set; }
+
+        public int CourseId { get; set; }
+        public Course? Course { get; set; }
     }
 }

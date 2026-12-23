@@ -11,6 +11,8 @@ namespace TrainingCenterManagementSystem.Models
         public string Time { get; set; }
         public string Room { get; set; }
 
+
+        //Navigation Properties: A training group can be for one course only.
         public int CourseId { get; set; }
         public Course Course { get; set; }
 

@@ -54,6 +54,9 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<decimal>("Fee")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("RegistrationId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -101,13 +104,23 @@ namespace TrainingCenterManagementSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("RegistrationDate")
                         .HasColumnType("datetime2");
 
                     b.Property<double?>("Result")
                         .HasColumnType("float");
 
+                    b.Property<int>("TraineeId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("TraineeId");
 
                     b.ToTable("Registrations");
                 });
@@ -185,8 +198,10 @@ namespace TrainingCenterManagementSystem.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RegistrationId")
+                        .HasColumnType("int");
 
                     b.ToTable("Trainees");
                 });
@@ -227,6 +242,25 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Navigation("Trainer");
                 });
 
+            modelBuilder.Entity("TrainingCenterManagementSystem.Models.Registration", b =>
+                {
+                    b.HasOne("TrainingCenterManagementSystem.Models.Course", "Course")
+                        .WithMany("Registrations")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrainingCenterManagementSystem.Models.Trainee", "Trainee")
+                        .WithMany("Registrations")
+                        .HasForeignKey("TraineeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Trainee");
+                });
+
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.TrainingGroup", b =>
                 {
                     b.HasOne("TrainingCenterManagementSystem.Models.Course", "Course")
@@ -240,7 +274,14 @@ namespace TrainingCenterManagementSystem.Migrations
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Course", b =>
                 {
+                    b.Navigation("Registrations");
+
                     b.Navigation("TrainingGroups");
+                });
+
+            modelBuilder.Entity("TrainingCenterManagementSystem.Models.Trainee", b =>
+                {
+                    b.Navigation("Registrations");
                 });
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Trainer", b =>

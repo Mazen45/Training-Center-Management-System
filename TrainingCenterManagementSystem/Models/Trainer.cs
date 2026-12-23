@@ -8,6 +8,6 @@ namespace TrainingCenterManagementSystem.Models
     {
 
         public decimal Salary { get; set; }
-        public ICollection<Course> Courses {get; set;}
+        public ICollection<Course>? Courses {get; set;}
     }
 }
