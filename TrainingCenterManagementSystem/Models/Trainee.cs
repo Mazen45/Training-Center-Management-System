@@ -16,6 +16,9 @@ namespace TrainingCenterManagementSystem.Models
         public int RegistrationId { get; set; }
         public ICollection<Registration>? Registrations { get; set;}
 
+        public int TrainingGroupId { get; set; }
+        public ICollection<TrainingGroup> TrainingGroups { get; set; }
+
 
     }
 }

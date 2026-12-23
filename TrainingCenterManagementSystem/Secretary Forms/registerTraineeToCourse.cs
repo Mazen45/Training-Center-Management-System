@@ -38,10 +38,19 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             try
             {
                 TCMSContext ctx = new TCMSContext();
+                Trainee trainee = traineeList.SelectedItem as Trainee;
+                Course course = courseList.SelectedItem as Course;
+                bool isRegistered = ctx.Registrations.Where(r => r.TraineeId == trainee.Id && r.CourseId == course.CourseId).ToList().Any();
+                if (isRegistered)
+                {
+                    MessageBox.Show("The selected trainee is already registered to this course.");
+                    return;
+                }
+
                 ctx.Registrations.Add(new Registration()
                 {
-                    CourseId = (courseList.SelectedItem as Course).CourseId,
-                    TraineeId = (traineeList.SelectedItem as Trainee).Id,
+                    CourseId = course.CourseId,
+                    TraineeId = trainee.Id,
                     RegistrationDate = DateTime.Now
                 });
 

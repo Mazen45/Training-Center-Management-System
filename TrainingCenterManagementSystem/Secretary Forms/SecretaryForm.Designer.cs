@@ -304,6 +304,7 @@
             displayUnassignedTraineesBtn.TabIndex = 7;
             displayUnassignedTraineesBtn.Text = "Display Unassigned Trainees";
             displayUnassignedTraineesBtn.UseVisualStyleBackColor = true;
+            displayUnassignedTraineesBtn.Click += displayUnassignedTraineesBtn_Click;
             // 
             // assignTraineeToGroupBtn
             // 

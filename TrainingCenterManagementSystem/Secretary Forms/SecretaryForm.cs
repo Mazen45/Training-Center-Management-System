@@ -70,5 +70,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new displayTraineePerCourse());
         }
+
+        private void displayUnassignedTraineesBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new displayUnassignedTrainees());
+        }
     }
 }

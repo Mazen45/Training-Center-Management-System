@@ -39,6 +39,21 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.ToTable("CourseTrainee");
                 });
 
+            modelBuilder.Entity("TraineeTrainingGroup", b =>
+                {
+                    b.Property<int>("TraineesId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrainingGroupsTrainingGroupId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TraineesId", "TrainingGroupsTrainingGroupId");
+
+                    b.HasIndex("TrainingGroupsTrainingGroupId");
+
+                    b.ToTable("TraineeTrainingGroup");
+                });
+
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Course", b =>
                 {
                     b.Property<int>("CourseId")
@@ -144,6 +159,9 @@ namespace TrainingCenterManagementSystem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TraineeId")
+                        .HasColumnType("int");
+
                     b.HasKey("TrainingGroupId");
 
                     b.HasIndex("CourseId");
@@ -203,6 +221,9 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<int>("RegistrationId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TrainingGroupId")
+                        .HasColumnType("int");
+
                     b.ToTable("Trainees");
                 });
 
@@ -227,6 +248,21 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.HasOne("TrainingCenterManagementSystem.Models.Trainee", null)
                         .WithMany()
                         .HasForeignKey("TraineesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TraineeTrainingGroup", b =>
+                {
+                    b.HasOne("TrainingCenterManagementSystem.Models.Trainee", null)
+                        .WithMany()
+                        .HasForeignKey("TraineesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrainingCenterManagementSystem.Models.TrainingGroup", null)
+                        .WithMany()
+                        .HasForeignKey("TrainingGroupsTrainingGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
