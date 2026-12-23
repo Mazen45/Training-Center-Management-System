@@ -124,9 +124,9 @@
             label4.AutoSize = true;
             label4.Location = new Point(3, 16);
             label4.Name = "label4";
-            label4.Size = new Size(42, 20);
+            label4.Size = new Size(49, 20);
             label4.TabIndex = 6;
-            label4.Text = "Time";
+            label4.Text = "Name";
             label4.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // nameBx

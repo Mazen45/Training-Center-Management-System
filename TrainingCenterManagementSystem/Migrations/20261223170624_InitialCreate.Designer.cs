@@ -12,7 +12,7 @@ using TrainingCenterManagementSystem.Models;
 namespace TrainingCenterManagementSystem.Migrations
 {
     [DbContext(typeof(TCMSContext))]
-    [Migration("20261223002114_InitialCreate")]
+    [Migration("20261223170624_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -60,6 +60,9 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TrainingGroupId")
+                        .HasColumnType("int");
 
                     b.Property<int>("traineeId")
                         .HasColumnType("int");
@@ -230,12 +233,17 @@ namespace TrainingCenterManagementSystem.Migrations
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.TrainingGroup", b =>
                 {
                     b.HasOne("TrainingCenterManagementSystem.Models.Course", "Course")
-                        .WithMany()
+                        .WithMany("TrainingGroups")
                         .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("TrainingCenterManagementSystem.Models.Course", b =>
+                {
+                    b.Navigation("TrainingGroups");
                 });
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Trainer", b =>

@@ -620,6 +620,7 @@
             displayCourseGroupsBtn.TabIndex = 9;
             displayCourseGroupsBtn.Text = "Display Course Groups";
             displayCourseGroupsBtn.UseVisualStyleBackColor = true;
+            displayCourseGroupsBtn.Click += displayCourseGroupsBtn_Click;
             // 
             // registrationTab
             // 

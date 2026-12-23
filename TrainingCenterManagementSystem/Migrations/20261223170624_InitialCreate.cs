@@ -96,7 +96,8 @@ namespace TrainingCenterManagementSystem.Migrations
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Fee = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     trainerId = table.Column<int>(type: "int", nullable: false),
-                    traineeId = table.Column<int>(type: "int", nullable: false)
+                    traineeId = table.Column<int>(type: "int", nullable: false),
+                    TrainingGroupId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
