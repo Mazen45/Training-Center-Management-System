@@ -609,6 +609,7 @@
             updateTrainingGroupBtn.TabIndex = 8;
             updateTrainingGroupBtn.Text = "Update Training Group";
             updateTrainingGroupBtn.UseVisualStyleBackColor = true;
+            updateTrainingGroupBtn.Click += updateTrainingGroupBtn_Click;
             // 
             // displayCourseGroupsBtn
             // 
