@@ -685,6 +685,7 @@
             secTraineesPerCourseBtn.TabIndex = 8;
             secTraineesPerCourseBtn.Text = "Trainees Per Course";
             secTraineesPerCourseBtn.UseVisualStyleBackColor = true;
+            secTraineesPerCourseBtn.Click += secTraineesPerCourseBtn_Click;
             // 
             // managePaymentsTab
             // 

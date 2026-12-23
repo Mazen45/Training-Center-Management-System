@@ -80,10 +80,10 @@
             tableLayoutPanel2.ColumnCount = 2;
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 250F));
-            tableLayoutPanel2.Controls.Add(courseList, 1, 0);
-            tableLayoutPanel2.Controls.Add(label1, 0, 1);
-            tableLayoutPanel2.Controls.Add(label2, 0, 0);
-            tableLayoutPanel2.Controls.Add(traineeList, 1, 1);
+            tableLayoutPanel2.Controls.Add(courseList, 1, 1);
+            tableLayoutPanel2.Controls.Add(label2, 0, 1);
+            tableLayoutPanel2.Controls.Add(traineeList, 1, 0);
+            tableLayoutPanel2.Controls.Add(label1, 0, 0);
             tableLayoutPanel2.Location = new Point(214, 183);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 2;
@@ -98,7 +98,7 @@
             courseList.DropDownStyle = ComboBoxStyle.DropDownList;
             courseList.Font = new Font("Segoe UI", 12F);
             courseList.FormattingEnabled = true;
-            courseList.Location = new Point(125, 3);
+            courseList.Location = new Point(125, 45);
             courseList.Name = "courseList";
             courseList.Size = new Size(244, 36);
             courseList.TabIndex = 4;
@@ -107,7 +107,7 @@
             // 
             label1.Anchor = AnchorStyles.Left;
             label1.AutoSize = true;
-            label1.Location = new Point(3, 53);
+            label1.Location = new Point(3, 11);
             label1.Name = "label1";
             label1.Size = new Size(115, 20);
             label1.TabIndex = 0;
@@ -117,7 +117,7 @@
             // 
             label2.Anchor = AnchorStyles.Left;
             label2.AutoSize = true;
-            label2.Location = new Point(3, 11);
+            label2.Location = new Point(3, 53);
             label2.Name = "label2";
             label2.Size = new Size(116, 20);
             label2.TabIndex = 1;
@@ -129,7 +129,7 @@
             traineeList.DropDownStyle = ComboBoxStyle.DropDownList;
             traineeList.Font = new Font("Segoe UI", 12F);
             traineeList.FormattingEnabled = true;
-            traineeList.Location = new Point(125, 45);
+            traineeList.Location = new Point(125, 3);
             traineeList.Name = "traineeList";
             traineeList.Size = new Size(244, 36);
             traineeList.TabIndex = 3;

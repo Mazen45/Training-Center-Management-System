@@ -22,6 +22,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 courseList.DataSource = ctx.Courses.ToList();
                 traineeList.DisplayMember = "Name";
                 traineeList.ValueMember = "Id";
+                traineeList.DataSource = ctx.Trainees.ToList();
 
 
             }
@@ -37,6 +38,15 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             try
             {
                 TCMSContext ctx = new TCMSContext();
+                ctx.Registrations.Add(new Registration()
+                {
+                    CourseId = (courseList.SelectedItem as Course).CourseId,
+                    TraineeId = (traineeList.SelectedItem as Trainee).Id,
+                    RegistrationDate = DateTime.Now
+                });
+
+                ctx.SaveChanges();
+                MessageBox.Show("Trainee Registered To Course Successfully.");
 
 
             }
