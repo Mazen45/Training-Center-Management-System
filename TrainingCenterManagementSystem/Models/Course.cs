@@ -15,6 +15,8 @@ namespace TrainingCenterManagementSystem.Models
         //Navigation Propery, 
         public int trainerId { get; set; }
         public Trainer Trainer { get; set; }
+        public int traineeId { get; set; }
+        public ICollection<Trainee> Trainees { get; set; }
 
 
 

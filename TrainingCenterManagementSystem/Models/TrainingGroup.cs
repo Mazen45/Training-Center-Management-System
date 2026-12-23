@@ -6,11 +6,13 @@ namespace TrainingCenterManagementSystem.Models
 {
     public class TrainingGroup
     {
-        public int Id { get; set; }
 
-        public int GroupId { get; set; }
+        public int TrainingGroupId { get; set; }
         public string Time { get; set; }
         public string Room { get; set; }
+
+        public int CourseId { get; set; }
+        public Course Course { get; set; }
 
     }
 }

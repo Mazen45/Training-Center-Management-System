@@ -532,6 +532,7 @@
             searchTraineeBtn.TabIndex = 9;
             searchTraineeBtn.Text = "Search";
             searchTraineeBtn.UseVisualStyleBackColor = true;
+            searchTraineeBtn.Click += searchTraineeBtn_Click;
             // 
             // displayTraineeCoursesBtn
             // 
@@ -542,6 +543,7 @@
             displayTraineeCoursesBtn.TabIndex = 10;
             displayTraineeCoursesBtn.Text = "Display Trainee Courses";
             displayTraineeCoursesBtn.UseVisualStyleBackColor = true;
+            displayTraineeCoursesBtn.Click += displayTraineeCoursesBtn_Click;
             // 
             // trainingGroupsTab
             // 
@@ -596,6 +598,7 @@
             createTrainingGroupBtn.TabIndex = 7;
             createTrainingGroupBtn.Text = "Create Training Group";
             createTrainingGroupBtn.UseVisualStyleBackColor = true;
+            createTrainingGroupBtn.Click += createTrainingGroupBtn_Click;
             // 
             // updateTrainingGroupBtn
             // 

@@ -8,5 +8,7 @@ namespace TrainingCenterManagementSystem.Models
     {
 
         public string Phone { get; set;}
+        public int CourseId { get; set; }
+        public ICollection<Course> Courses { get; set; }
     }
 }

@@ -35,5 +35,20 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new updateTraineeSelection());
         }
+
+        private void searchTraineeBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new searchForTrainee());
+        }
+
+        private void displayTraineeCoursesBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new selectTrainee());
+        }
+
+        private void createTrainingGroupBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new createTrainingGroup());
+        }
     }
 }
