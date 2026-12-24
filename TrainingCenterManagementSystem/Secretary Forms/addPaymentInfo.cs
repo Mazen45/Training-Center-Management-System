@@ -29,8 +29,15 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                     PaymentDate = dateTimePicker1.Value.Date,
                     Amount = Decimal.Parse(amountBx.Text)
                 };
-                var registration = ctx.Registrations.Include(r => r.Payments)
+                var registration = ctx.Registrations.Include(r => r.Payments).Include(r => r.Course)
                     .Single(r => r.Id == registrationId);
+                decimal remainingBalance = registration.Course.Fee - registration.Payments.Select(p => p.Amount).Sum();
+                
+                if(newPayment.Amount > remainingBalance)
+                {
+                    MessageBox.Show($"The specified amount is greater than the remaining balance.\n Fees To Pay: {remainingBalance} ");
+                    return;
+                }
                 registration.Payments.Add(newPayment);
                 ctx.SaveChanges();
                 MessageBox.Show("Payment Added successfully");

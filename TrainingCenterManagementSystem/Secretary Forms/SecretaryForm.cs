@@ -113,5 +113,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new selectTraineeCourse());
         }
+
+        private void displayPaymentBalanceBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new selectRegistrationRemainingBalance());
+        }
     }
 }

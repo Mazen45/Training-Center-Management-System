@@ -767,6 +767,7 @@
             displayPaymentBalanceBtn.TabIndex = 9;
             displayPaymentBalanceBtn.Text = "Display Payment Balance";
             displayPaymentBalanceBtn.UseVisualStyleBackColor = true;
+            displayPaymentBalanceBtn.Click += displayPaymentBalanceBtn_Click;
             // 
             // adminDashBoardLabel
             // 
