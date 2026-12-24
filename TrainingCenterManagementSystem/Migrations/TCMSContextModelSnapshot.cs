@@ -24,21 +24,6 @@ namespace TrainingCenterManagementSystem.Migrations
 
             modelBuilder.HasSequence("UserSequence");
 
-            modelBuilder.Entity("CourseTrainee", b =>
-                {
-                    b.Property<int>("CoursesCourseId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TraineesId")
-                        .HasColumnType("int");
-
-                    b.HasKey("CoursesCourseId", "TraineesId");
-
-                    b.HasIndex("TraineesId");
-
-                    b.ToTable("CourseTrainee");
-                });
-
             modelBuilder.Entity("TraineeTrainingGroup", b =>
                 {
                     b.Property<int>("TraineesId")
@@ -69,18 +54,9 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<decimal>("Fee")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("RegistrationId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("TrainingGroupId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("traineeId")
-                        .HasColumnType("int");
 
                     b.Property<int>("trainerId")
                         .HasColumnType("int");
@@ -127,9 +103,6 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
-                    b.Property<int>("PaymentId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("RegistrationDate")
                         .HasColumnType("datetime2");
 
@@ -166,9 +139,6 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<string>("Time")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("TraineeId")
-                        .HasColumnType("int");
 
                     b.HasKey("TrainingGroupId");
 
@@ -220,17 +190,8 @@ namespace TrainingCenterManagementSystem.Migrations
                 {
                     b.HasBaseType("TrainingCenterManagementSystem.Models.User");
 
-                    b.Property<int>("CourseId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Phone")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("RegistrationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TrainingGroupId")
-                        .HasColumnType("int");
 
                     b.ToTable("Trainees");
                 });
@@ -243,21 +204,6 @@ namespace TrainingCenterManagementSystem.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.ToTable("Trainers");
-                });
-
-            modelBuilder.Entity("CourseTrainee", b =>
-                {
-                    b.HasOne("TrainingCenterManagementSystem.Models.Course", null)
-                        .WithMany()
-                        .HasForeignKey("CoursesCourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("TrainingCenterManagementSystem.Models.Trainee", null)
-                        .WithMany()
-                        .HasForeignKey("TraineesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("TraineeTrainingGroup", b =>

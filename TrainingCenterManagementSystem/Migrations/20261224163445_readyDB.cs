@@ -6,41 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace TrainingCenterManagementSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class readyDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateSequence(
                 name: "UserSequence");
-
-            migrationBuilder.CreateTable(
-                name: "Payments",
-                columns: table => new
-                {
-                    PaymentId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Payments", x => x.PaymentId);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Registrations",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    RegistrationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Result = table.Column<double>(type: "float", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Registrations", x => x.Id);
-                });
 
             migrationBuilder.CreateTable(
                 name: "Secretaries",
@@ -64,8 +36,7 @@ namespace TrainingCenterManagementSystem.Migrations
                     Id = table.Column<int>(type: "int", nullable: false, defaultValueSql: "NEXT VALUE FOR [UserSequence]"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CourseId = table.Column<int>(type: "int", nullable: false)
+                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -95,9 +66,7 @@ namespace TrainingCenterManagementSystem.Migrations
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Fee = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    trainerId = table.Column<int>(type: "int", nullable: false),
-                    traineeId = table.Column<int>(type: "int", nullable: false),
-                    TrainingGroupId = table.Column<int>(type: "int", nullable: false)
+                    trainerId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -111,24 +80,28 @@ namespace TrainingCenterManagementSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CourseTrainee",
+                name: "Registrations",
                 columns: table => new
                 {
-                    CoursesCourseId = table.Column<int>(type: "int", nullable: false),
-                    TraineesId = table.Column<int>(type: "int", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RegistrationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Result = table.Column<double>(type: "float", nullable: true),
+                    TraineeId = table.Column<int>(type: "int", nullable: false),
+                    CourseId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CourseTrainee", x => new { x.CoursesCourseId, x.TraineesId });
+                    table.PrimaryKey("PK_Registrations", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CourseTrainee_Courses_CoursesCourseId",
-                        column: x => x.CoursesCourseId,
+                        name: "FK_Registrations_Courses_CourseId",
+                        column: x => x.CourseId,
                         principalTable: "Courses",
                         principalColumn: "CourseId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_CourseTrainee_Trainees_TraineesId",
-                        column: x => x.TraineesId,
+                        name: "FK_Registrations_Trainees_TraineeId",
+                        column: x => x.TraineeId,
                         principalTable: "Trainees",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -155,15 +128,75 @@ namespace TrainingCenterManagementSystem.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Payments",
+                columns: table => new
+                {
+                    PaymentId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    RegistrationId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Payments", x => x.PaymentId);
+                    table.ForeignKey(
+                        name: "FK_Payments_Registrations_RegistrationId",
+                        column: x => x.RegistrationId,
+                        principalTable: "Registrations",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TraineeTrainingGroup",
+                columns: table => new
+                {
+                    TraineesId = table.Column<int>(type: "int", nullable: false),
+                    TrainingGroupsTrainingGroupId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TraineeTrainingGroup", x => new { x.TraineesId, x.TrainingGroupsTrainingGroupId });
+                    table.ForeignKey(
+                        name: "FK_TraineeTrainingGroup_Trainees_TraineesId",
+                        column: x => x.TraineesId,
+                        principalTable: "Trainees",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_TraineeTrainingGroup_TrainingGroups_TrainingGroupsTrainingGroupId",
+                        column: x => x.TrainingGroupsTrainingGroupId,
+                        principalTable: "TrainingGroups",
+                        principalColumn: "TrainingGroupId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Courses_trainerId",
                 table: "Courses",
                 column: "trainerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CourseTrainee_TraineesId",
-                table: "CourseTrainee",
-                column: "TraineesId");
+                name: "IX_Payments_RegistrationId",
+                table: "Payments",
+                column: "RegistrationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Registrations_CourseId",
+                table: "Registrations",
+                column: "CourseId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Registrations_TraineeId",
+                table: "Registrations",
+                column: "TraineeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TraineeTrainingGroup_TrainingGroupsTrainingGroupId",
+                table: "TraineeTrainingGroup",
+                column: "TrainingGroupsTrainingGroupId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_TrainingGroups_CourseId",
@@ -175,16 +208,16 @@ namespace TrainingCenterManagementSystem.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "CourseTrainee");
-
-            migrationBuilder.DropTable(
                 name: "Payments");
 
             migrationBuilder.DropTable(
-                name: "Registrations");
+                name: "Secretaries");
 
             migrationBuilder.DropTable(
-                name: "Secretaries");
+                name: "TraineeTrainingGroup");
+
+            migrationBuilder.DropTable(
+                name: "Registrations");
 
             migrationBuilder.DropTable(
                 name: "TrainingGroups");

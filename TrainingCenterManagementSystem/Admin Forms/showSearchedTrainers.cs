@@ -14,7 +14,22 @@ namespace TrainingCenterManagementSystem
         public showSearchedTrainers(List<Trainer> trainers)
         {
             InitializeComponent();
-            trainersDisplay.DataSource = trainers;
+            try
+            {
+                trainersDisplay.DataSource = trainers.Select(t => new
+                {
+                    t.Id,
+                    t.Name,
+                    t.Address,
+                    t.Salary,
+
+
+                }).ToList();
+            }catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            
         }
 
         private void CloseBtn_Click(object sender, EventArgs e)

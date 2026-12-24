@@ -19,7 +19,6 @@ namespace TrainingCenterManagementSystem.Models
         public int CourseId { get; set; }
         public Course? Course { get; set; }
 
-        public int PaymentId { get; set; }
         public ICollection<Payment> Payments { get; set; } 
     }
 }

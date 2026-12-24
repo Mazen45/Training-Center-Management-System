@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -18,14 +19,25 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             {
                 TCMSContext ctx = new TCMSContext();
                 //Show stored courses on the data grid:
-                courseList.DataSource = ctx.Courses.Where(c => c.Trainees.Any(t => t.Id == traineeId)).Select(c => new
-                {
-                    c.CourseId,
-                    c.Title,
-                    c.Description,
-                    c.Fee,
-                    TrainerName = c.Trainer.Name
-                }).ToList();
+                //Courses registered by a trainee
+                courseList.DataSource = ctx.Trainees.Include(t => t.Registrations).ThenInclude(t => t.Course.Trainer)
+                    .Where(t => t.Id == traineeId).Select(c => c.Registrations.Select(c => new
+                    {
+                        c.Course.CourseId,
+                        c.Course.Title,
+                        c.Course.Description,
+                        c.Course.Fee,
+                        TrainerName = c.Course.Trainer.Name
+                    })).ToList();
+                    
+                //courseList.DataSource = ctx.Courses.Include(c=>c.Registrations).Where(c => c.Trainees.Any(t => t.Id == traineeId)).Select(c => new
+                //{
+                //    c.CourseId,
+                //    c.Title,
+                //    c.Description,
+                //    c.Fee,
+                //    TrainerName = c.Trainer.Name
+                //}).ToList();
 
             }
             catch (Exception ex)

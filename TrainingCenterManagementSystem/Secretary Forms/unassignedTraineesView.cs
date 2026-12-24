@@ -18,9 +18,10 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             try
             {
                 TCMSContext ctx = new TCMSContext();
-                var notAssigned = ctx.Courses.Where(c => c.CourseId == cid)
-                    .SelectMany(c => c.Trainees)
-                    .Where(t => !t.TrainingGroups.Any()).Select(t => new
+                var notAssigned = ctx.Trainees.Include(t => t.Registrations).Include(t => t.TrainingGroups)
+                    .Where(t => t.Registrations.Any(r => r.CourseId == cid)
+                    && !t.TrainingGroups.Any(tg => tg.CourseId == cid))
+                    .Select(t => new
                     {
                         t.Id,
                         Trainee = t.Name,
