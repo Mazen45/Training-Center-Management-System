@@ -18,16 +18,26 @@ namespace TrainingCenterManagementSystem.Admin_Forms
             try
             {
                 TCMSContext ctx = new TCMSContext();
+                ctx.Courses.Include(c => c.Registrations)
+                           .ThenInclude(r => r.Payments);
+
+                //Calculate the sum of payemnts of each course.
                 paymentPerCourseDisplay.DataSource = ctx.Courses
-                    .Include(c => c.Registrations)
-                    .ThenInclude(r => r.Payments)
                     .Select(c => new
                     {
-                        Course = c.Title,
-                        NumberOfPayments = c.Registrations.Select(r => r.Payments).Count()
-                    }).ToList()
-                    ;
-            }catch(Exception ex)
+                        Course = c.CourseId,
+                        TotalPayments = c.Registrations
+                        .SelectMany(r => r.Payments)
+                        .Select(p => p.Amount).Sum()
+                    }).ToList();
+
+
+                
+                    
+
+               
+            }
+            catch(Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
