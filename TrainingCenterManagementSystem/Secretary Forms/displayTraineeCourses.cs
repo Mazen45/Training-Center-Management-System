@@ -34,14 +34,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                         TrainerName = c.Course.Trainer.Name
                     }).ToList();
                     
-                //courseList.DataSource = ctx.Courses.Include(c=>c.Registrations).Where(c => c.Trainees.Any(t => t.Id == traineeId)).Select(c => new
-                //{
-                //    c.CourseId,
-                //    c.Title,
-                //    c.Description,
-                //    c.Fee,
-                //    TrainerName = c.Trainer.Name
-                //}).ToList();
+
 
             }
             catch (Exception ex)

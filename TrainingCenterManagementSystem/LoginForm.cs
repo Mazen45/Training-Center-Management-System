@@ -37,7 +37,7 @@ namespace TrainingCenterManagementSystem
             }
             else
             {
-                try 
+                try
                 {
                     //Check if the entered username and password match secretary credentials in the database.
                     TCMSContext ctx = new TCMSContext();
@@ -55,19 +55,20 @@ namespace TrainingCenterManagementSystem
                         MessageBox.Show("Invalid Credentials. Please check your username and password.", "Login Failed");
 
                     }
-            }
-                catch(Exception ex)
+                }
+                catch (Exception ex)
                 {
-                MessageBox.Show("An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("An Unexpected Error Occurred, Please Try Again", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                }
 
             }
-
         }
-        }
-         
 
-            
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
 
         }
     }
+}
 

@@ -15,8 +15,8 @@ namespace TrainingCenterManagementSystem
         public showRemainingBalance(int rid)
         {
             InitializeComponent();
-           // try
-           // {
+            try
+            {
                 TCMSContext ctx = new TCMSContext();
 
                 var reg = ctx.Registrations.Include(r => r.Course).First(r => r.Id == rid);
@@ -35,12 +35,12 @@ namespace TrainingCenterManagementSystem
 
                 };
 
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.Message);
-            //}
         }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+}
 
         private void closeBtn_Click(object sender, EventArgs e)
         {

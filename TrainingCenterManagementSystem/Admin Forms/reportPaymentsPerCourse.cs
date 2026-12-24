@@ -25,7 +25,7 @@ namespace TrainingCenterManagementSystem.Admin_Forms
                 paymentPerCourseDisplay.DataSource = ctx.Courses
                     .Select(c => new
                     {
-                        Course = c.CourseId,
+                        Course = c.Title,
                         TotalPayments = c.Registrations
                         .SelectMany(r => r.Payments)
                         .Select(p => p.Amount).Sum()

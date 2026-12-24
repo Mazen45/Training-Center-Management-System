@@ -30,7 +30,6 @@ namespace TrainingCenterManagementSystem
             }
             catch (Exception ex)
             {
-                //"UpdateCourse: An Unexpected Error Occurred, Please Try Again"
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }

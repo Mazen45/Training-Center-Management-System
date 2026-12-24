@@ -38,7 +38,7 @@ namespace TrainingCenterManagementSystem
 
             try
             {
-                //Get the selected Trainer username and pass the secretary object to the update form 
+                //Get the selected Trainer username and pass the object to the update form 
                 TCMSContext ctx = new TCMSContext();
                 Trainer? selectedTrainer = updateList.SelectedItem as Trainer;
                 if (selectedTrainer is null)
@@ -49,13 +49,7 @@ namespace TrainingCenterManagementSystem
                 }
                 Trainer? tr = ctx.Trainers.Find(selectedTrainer.Id);
                 Helpers.openForm(this, new updateTrainerInfo(tr));
-                //else
-                //{
-                //    Trainer tr = ctx.Trainers.Where(t => t.Id == selectedTrainer.Id).Single();
 
-                //    Helpers.openForm(this, new updateTrainerInfo(tr));
-
-                //}
 
 
             }

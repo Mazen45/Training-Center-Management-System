@@ -29,6 +29,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                     PaymentDate = dateTimePicker1.Value.Date,
                     Amount = Decimal.Parse(amountBx.Text)
                 };
+                
                 var registration = ctx.Registrations.Include(r => r.Payments).Include(r => r.Course)
                     .Single(r => r.Id == registrationId);
                 decimal remainingBalance = registration.Course.Fee - registration.Payments.Select(p => p.Amount).Sum();
