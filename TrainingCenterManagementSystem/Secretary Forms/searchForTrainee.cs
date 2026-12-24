@@ -24,7 +24,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 List<Trainee> traineesMatch = ctx.Trainees.Where(t => t.Name == nameBx.Text).ToList();
                 if (!traineesMatch.Any())
                 {
-                    MessageBox.Show("No Trainers with the provided name.");
+                    MessageBox.Show("No Trainees with the provided name.");
                 }
                 else
                 {
