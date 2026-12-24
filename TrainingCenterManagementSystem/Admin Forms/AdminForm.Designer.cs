@@ -438,6 +438,7 @@
             paymentsPerCourseBtn.TabIndex = 8;
             paymentsPerCourseBtn.Text = "Payments Per Course";
             paymentsPerCourseBtn.UseVisualStyleBackColor = true;
+            paymentsPerCourseBtn.Click += paymentsPerCourseBtn_Click;
             // 
             // mostPopularCourseBtn
             // 

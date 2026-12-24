@@ -124,5 +124,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new reportTraineesPerCourse());
         }
+
+        private void paymentsPerCourseBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new reportPaymentsPerCourse());
+        }
     }
 }
