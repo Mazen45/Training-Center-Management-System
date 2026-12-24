@@ -89,7 +89,19 @@ namespace TrainingCenterManagementSystem
 
         private void displayGroupTraineesBtn_Click(object sender, EventArgs e)
         {
+
+
+        }
+
+        private void displayTraineeGroupsBtn_Click(object sender, EventArgs e)
+        {
             Helpers.openForm(this, new displayTraineeGroups());
+
+        }
+
+        private void displayGroupTraineesBtn_Click_1(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new displayGroupTrainees());
         }
     }
 }

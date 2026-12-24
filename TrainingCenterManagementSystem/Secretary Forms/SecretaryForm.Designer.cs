@@ -45,7 +45,6 @@
             displayUnassignedTraineesBtn = new Button();
             assignTraineeToGroupBtn = new Button();
             removeTraineeFromGroupBtn = new Button();
-            displayGroupTraineesBtn = new Button();
             displayTraineeGroupsBtn = new Button();
             tableLayoutPanel2 = new TableLayoutPanel();
             flowLayoutPanel2 = new FlowLayoutPanel();
@@ -83,6 +82,7 @@
             adminDashBoardLabel = new Label();
             panel1 = new Panel();
             logoutBtn = new Button();
+            displayGroupTraineesBtn2 = new Button();
             tableLayoutPanel4.SuspendLayout();
             flowLayoutPanel4.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -285,7 +285,7 @@
             flowLayoutPanel5.Controls.Add(displayUnassignedTraineesBtn);
             flowLayoutPanel5.Controls.Add(assignTraineeToGroupBtn);
             flowLayoutPanel5.Controls.Add(removeTraineeFromGroupBtn);
-            flowLayoutPanel5.Controls.Add(displayGroupTraineesBtn);
+            flowLayoutPanel5.Controls.Add(displayGroupTraineesBtn2);
             flowLayoutPanel5.Controls.Add(displayTraineeGroupsBtn);
             flowLayoutPanel5.FlowDirection = FlowDirection.TopDown;
             flowLayoutPanel5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -328,17 +328,6 @@
             removeTraineeFromGroupBtn.UseVisualStyleBackColor = true;
             removeTraineeFromGroupBtn.Click += removeTraineeFromGroupBtn_Click;
             // 
-            // displayGroupTraineesBtn
-            // 
-            displayGroupTraineesBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            displayGroupTraineesBtn.Location = new Point(3, 186);
-            displayGroupTraineesBtn.Name = "displayGroupTraineesBtn";
-            displayGroupTraineesBtn.Size = new Size(262, 55);
-            displayGroupTraineesBtn.TabIndex = 11;
-            displayGroupTraineesBtn.Text = "Display Group Trainees";
-            displayGroupTraineesBtn.UseVisualStyleBackColor = true;
-            displayGroupTraineesBtn.Click += displayGroupTraineesBtn_Click;
-            // 
             // displayTraineeGroupsBtn
             // 
             displayTraineeGroupsBtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -348,6 +337,7 @@
             displayTraineeGroupsBtn.TabIndex = 12;
             displayTraineeGroupsBtn.Text = "Display Trainee Groups";
             displayTraineeGroupsBtn.UseVisualStyleBackColor = true;
+            displayTraineeGroupsBtn.Click += displayTraineeGroupsBtn_Click;
             // 
             // tableLayoutPanel2
             // 
@@ -799,6 +789,17 @@
             logoutBtn.UseVisualStyleBackColor = true;
             logoutBtn.Click += logoutBtn_Click;
             // 
+            // displayGroupTraineesBtn
+            // 
+            displayGroupTraineesBtn2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayGroupTraineesBtn2.Location = new Point(3, 186);
+            displayGroupTraineesBtn2.Name = "displayGroupTraineesBtn";
+            displayGroupTraineesBtn2.Size = new Size(262, 55);
+            displayGroupTraineesBtn2.TabIndex = 13;
+            displayGroupTraineesBtn2.Text = "Display Group Trainees";
+            displayGroupTraineesBtn2.UseVisualStyleBackColor = true;
+            displayGroupTraineesBtn2.Click += this.displayGroupTraineesBtn_Click_1;
+            // 
             // SecretaryForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -903,5 +904,6 @@
         private Button displayTraineePaymentsBtn;
         private Button displayPaymentBalanceBtn;
         private Button logoutBtn;
+        private Button displayGroupTraineesBtn2;
     }
 }
