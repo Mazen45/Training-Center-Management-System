@@ -337,6 +337,7 @@
             displayGroupTraineesBtn.TabIndex = 11;
             displayGroupTraineesBtn.Text = "Display Group Trainees";
             displayGroupTraineesBtn.UseVisualStyleBackColor = true;
+            displayGroupTraineesBtn.Click += displayGroupTraineesBtn_Click;
             // 
             // displayTraineeGroupsBtn
             // 

@@ -86,5 +86,10 @@ namespace TrainingCenterManagementSystem
         {
             Helpers.openForm(this, new removeTraineeFromGroup());
         }
+
+        private void displayGroupTraineesBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new displayTraineeGroups());
+        }
     }
 }
