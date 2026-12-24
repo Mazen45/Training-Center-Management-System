@@ -35,6 +35,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
         {
             var selectedTrainee = traineeList.SelectedItem as Trainee;
             var selectedCourse = courseList.SelectedItem as Course;
+            
             Helpers.openForm(this, new selectGroup(selectedTrainee.Id, selectedCourse.CourseId, selectedTrainee.Name, selectedCourse.Title));
         }
 

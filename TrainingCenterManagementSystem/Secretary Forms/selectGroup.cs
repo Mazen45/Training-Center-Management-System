@@ -14,6 +14,8 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
     {
         int traineeId, courseId;
         string tname, title;
+        TCMSContext ctx = new TCMSContext();
+
         public selectGroup(int tId, int cId, string name, string ctitle)
         {
             InitializeComponent();
@@ -24,7 +26,6 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             
             try
             {
-                TCMSContext ctx = new TCMSContext();
                 groupList.DisplayMember = "TrainingGroupId";
                 groupList.ValueMember = "TrainingGroupId";
                 groupList.DataSource = ctx.TrainingGroups.Where(c => c.CourseId == cId)
@@ -50,16 +51,22 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
         {
             try
             {
-                TCMSContext ctx = new TCMSContext();
+
                 Trainee trainee = ctx.Trainees.Include(t => t.TrainingGroups).Single(t => t.Id == traineeId);
                 TrainingGroup? tg = groupList.SelectedItem as TrainingGroup;
+                if (trainee.TrainingGroups.Any(t => t == tg))
+                {
+                    MessageBox.Show("Selected Trainee is already assigned to this group.");
+                    return;
+                }
                 trainee.TrainingGroups.Add(tg!) ;
                 ctx.SaveChanges();
                 MessageBox.Show("Trainee Assigned Successfully");
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
-}
+        }
     }
 }
