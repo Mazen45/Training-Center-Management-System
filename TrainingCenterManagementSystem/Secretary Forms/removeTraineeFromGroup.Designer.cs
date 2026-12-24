@@ -159,6 +159,7 @@
             backBtn.TabIndex = 7;
             backBtn.Text = "Back";
             backBtn.UseVisualStyleBackColor = true;
+            backBtn.Click += backBtn_Click;
             // 
             // removeBtn
             // 

@@ -37,6 +37,11 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             {
                 int traineeId = (traineeList.SelectedItem as Trainee).Id;
                 TrainingGroup? tg = groupList.SelectedItem as TrainingGroup;
+                if (tg is null)
+                {
+                    MessageBox.Show("No Training Group is Chosen");
+                    return;
+                }
                 ctx.Trainees.Include(t => t.TrainingGroups).Single(t => t.Id == traineeId)
                     .TrainingGroups.Remove(tg!);
                 ctx.SaveChanges();
@@ -45,7 +50,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 loadGroups();
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
 
@@ -76,6 +81,11 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             groupList.DataSource = ctx.Trainees.Include(t => t.TrainingGroups)
                 .Single(t => t.Id == traineeId)
                 .TrainingGroups.ToList();
+        }
+
+        private void backBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

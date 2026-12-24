@@ -62,6 +62,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 trainee.TrainingGroups.Add(tg!) ;
                 ctx.SaveChanges();
                 MessageBox.Show("Trainee Assigned Successfully");
+                this.Close();
             }
             catch (Exception ex)
             {

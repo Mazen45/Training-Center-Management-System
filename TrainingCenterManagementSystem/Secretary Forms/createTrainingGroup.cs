@@ -41,6 +41,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 });
                 ctx.SaveChanges();
                 MessageBox.Show("Training Group Added Successfully.");
+                this.Close();
             }
             catch (Exception ex)
             {
