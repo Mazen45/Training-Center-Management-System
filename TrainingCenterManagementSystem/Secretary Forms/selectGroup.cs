@@ -28,8 +28,11 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
             {
                 groupList.DisplayMember = "TrainingGroupId";
                 groupList.ValueMember = "TrainingGroupId";
-                groupList.DataSource = ctx.TrainingGroups.Where(c => c.CourseId == cId)
+                var groups = ctx.TrainingGroups.Where(c => c.CourseId == cId)
                     .ToList();
+
+                groupList.DataSource = groups;
+                    
                     
             }catch(Exception ex)
             {
@@ -56,7 +59,7 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 TrainingGroup? tg = groupList.SelectedItem as TrainingGroup;
                 if (trainee.TrainingGroups.Any(t => t == tg))
                 {
-                    MessageBox.Show("Selected Trainee is already assigned to this group.");
+                    MessageBox.Show("Selected Trainee Is Already Assigned To This Group.");
                     return;
                 }
                 trainee.TrainingGroups.Add(tg!) ;

@@ -9,8 +9,8 @@ namespace TrainingCenterManagementSystem
 
         public static void openForm(Form parent, Form child)
         {
-            child.FormClosed += (s, args) => parent.Show();
-            child.Show();
+            child.FormClosed += (s, args) =>   parent.Show();
+            if (!parent.IsDisposed) child.Show();
             parent.Hide();
         }
     }

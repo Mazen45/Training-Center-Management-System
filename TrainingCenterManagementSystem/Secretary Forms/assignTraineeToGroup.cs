@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,12 +12,13 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
 {
     public partial class assignTraineeToGroup : Form
     {
+        TCMSContext ctx = new TCMSContext();
+
         public assignTraineeToGroup()
         {
             InitializeComponent();
             try
             {
-                TCMSContext ctx = new TCMSContext();
                 traineeList.DataSource = ctx.Trainees.ToList();
                 traineeList.DisplayMember = "Name";
                 traineeList.ValueMember = "Id";
@@ -35,7 +37,12 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
         {
             var selectedTrainee = traineeList.SelectedItem as Trainee;
             var selectedCourse = courseList.SelectedItem as Course;
-            
+            bool hasGroups = ctx.TrainingGroups.Any(t => t.CourseId == selectedCourse.CourseId);
+            if (!hasGroups)
+            {
+                MessageBox.Show("No Training Groups Available.");
+                return;
+            }
             Helpers.openForm(this, new selectGroup(selectedTrainee.Id, selectedCourse.CourseId, selectedTrainee.Name, selectedCourse.Title));
         }
 
