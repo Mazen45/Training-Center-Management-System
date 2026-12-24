@@ -449,6 +449,7 @@
             mostPopularCourseBtn.TabIndex = 9;
             mostPopularCourseBtn.Text = "Most Popular Course";
             mostPopularCourseBtn.UseVisualStyleBackColor = true;
+            mostPopularCourseBtn.Click += mostPopularCourseBtn_Click;
             // 
             // tableLayoutPanel1
             // 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,6 +7,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using TrainingCenterManagementSystem.Admin_Forms;
+using TrainingCenterManagementSystem.Models;
 using static Azure.Core.HttpHeader;
 
 namespace TrainingCenterManagementSystem
@@ -128,6 +130,22 @@ namespace TrainingCenterManagementSystem
         private void paymentsPerCourseBtn_Click(object sender, EventArgs e)
         {
             Helpers.openForm(this, new reportPaymentsPerCourse());
+        }
+
+        private void mostPopularCourseBtn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                TCMSContext ctx = new TCMSContext();
+                Course mostPopular = ctx.Courses.Include(c => c.Registrations)
+                    .OrderByDescending(c => c.Registrations.Count()).First(); ;
+
+                
+                MessageBox.Show($"Most popular course: {mostPopular.Title}");
+            }catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }
