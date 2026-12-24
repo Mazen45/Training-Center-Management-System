@@ -326,6 +326,7 @@
             removeTraineeFromGroupBtn.TabIndex = 10;
             removeTraineeFromGroupBtn.Text = "Remove Trainee From Group";
             removeTraineeFromGroupBtn.UseVisualStyleBackColor = true;
+            removeTraineeFromGroupBtn.Click += removeTraineeFromGroupBtn_Click;
             // 
             // displayGroupTraineesBtn
             // 
