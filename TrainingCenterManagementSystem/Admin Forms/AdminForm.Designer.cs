@@ -427,6 +427,7 @@
             traineesPerCourseBtn.TabIndex = 7;
             traineesPerCourseBtn.Text = "Trainees Per Course";
             traineesPerCourseBtn.UseVisualStyleBackColor = true;
+            traineesPerCourseBtn.Click += traineesPerCourseBtn_Click;
             // 
             // paymentsPerCourseBtn
             // 

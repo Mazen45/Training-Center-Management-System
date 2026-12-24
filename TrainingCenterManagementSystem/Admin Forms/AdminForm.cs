@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using TrainingCenterManagementSystem.Admin_Forms;
 using static Azure.Core.HttpHeader;
 
 namespace TrainingCenterManagementSystem
@@ -117,6 +118,11 @@ namespace TrainingCenterManagementSystem
         private void displayTrainerCoursesBtn_Click(object sender, EventArgs e)
         {
             Helpers.openForm(this, new selectTrainer());
+        }
+
+        private void traineesPerCourseBtn_Click(object sender, EventArgs e)
+        {
+            Helpers.openForm(this, new reportTraineesPerCourse());
         }
     }
 }
