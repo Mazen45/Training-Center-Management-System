@@ -9,5 +9,7 @@ namespace TrainingCenterManagementSystem.Models
         public int PaymentId { get; set; }
         public DateTime PaymentDate { get; set; }
         public decimal Amount { get; set; }
+
+        public Registration Registration { get;set; }
     }
 }

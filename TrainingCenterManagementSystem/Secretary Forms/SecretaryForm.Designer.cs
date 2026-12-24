@@ -45,6 +45,7 @@
             displayUnassignedTraineesBtn = new Button();
             assignTraineeToGroupBtn = new Button();
             removeTraineeFromGroupBtn = new Button();
+            displayGroupTraineesBtn2 = new Button();
             displayTraineeGroupsBtn = new Button();
             tableLayoutPanel2 = new TableLayoutPanel();
             flowLayoutPanel2 = new FlowLayoutPanel();
@@ -82,7 +83,6 @@
             adminDashBoardLabel = new Label();
             panel1 = new Panel();
             logoutBtn = new Button();
-            displayGroupTraineesBtn2 = new Button();
             tableLayoutPanel4.SuspendLayout();
             flowLayoutPanel4.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -327,6 +327,17 @@
             removeTraineeFromGroupBtn.Text = "Remove Trainee From Group";
             removeTraineeFromGroupBtn.UseVisualStyleBackColor = true;
             removeTraineeFromGroupBtn.Click += removeTraineeFromGroupBtn_Click;
+            // 
+            // displayGroupTraineesBtn2
+            // 
+            displayGroupTraineesBtn2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            displayGroupTraineesBtn2.Location = new Point(3, 186);
+            displayGroupTraineesBtn2.Name = "displayGroupTraineesBtn2";
+            displayGroupTraineesBtn2.Size = new Size(262, 55);
+            displayGroupTraineesBtn2.TabIndex = 13;
+            displayGroupTraineesBtn2.Text = "Display Group Trainees";
+            displayGroupTraineesBtn2.UseVisualStyleBackColor = true;
+            displayGroupTraineesBtn2.Click += displayGroupTraineesBtn_Click_1;
             // 
             // displayTraineeGroupsBtn
             // 
@@ -734,6 +745,7 @@
             addNewPaymentBtn.TabIndex = 7;
             addNewPaymentBtn.Text = "Add New Payment";
             addNewPaymentBtn.UseVisualStyleBackColor = true;
+            addNewPaymentBtn.Click += addNewPaymentBtn_Click;
             // 
             // displayTraineePaymentsBtn
             // 
@@ -744,6 +756,7 @@
             displayTraineePaymentsBtn.TabIndex = 8;
             displayTraineePaymentsBtn.Text = "Display Trainee Payments";
             displayTraineePaymentsBtn.UseVisualStyleBackColor = true;
+            displayTraineePaymentsBtn.Click += displayTraineePaymentsBtn_Click;
             // 
             // displayPaymentBalanceBtn
             // 
@@ -788,17 +801,6 @@
             logoutBtn.Text = "Logout";
             logoutBtn.UseVisualStyleBackColor = true;
             logoutBtn.Click += logoutBtn_Click;
-            // 
-            // displayGroupTraineesBtn
-            // 
-            displayGroupTraineesBtn2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            displayGroupTraineesBtn2.Location = new Point(3, 186);
-            displayGroupTraineesBtn2.Name = "displayGroupTraineesBtn";
-            displayGroupTraineesBtn2.Size = new Size(262, 55);
-            displayGroupTraineesBtn2.TabIndex = 13;
-            displayGroupTraineesBtn2.Text = "Display Group Trainees";
-            displayGroupTraineesBtn2.UseVisualStyleBackColor = true;
-            displayGroupTraineesBtn2.Click += this.displayGroupTraineesBtn_Click_1;
             // 
             // SecretaryForm
             // 

@@ -106,7 +106,12 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Property<DateTime>("PaymentDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("RegistrationId")
+                        .HasColumnType("int");
+
                     b.HasKey("PaymentId");
+
+                    b.HasIndex("RegistrationId");
 
                     b.ToTable("Payments");
                 });
@@ -120,6 +125,9 @@ namespace TrainingCenterManagementSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PaymentId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("RegistrationDate")
@@ -278,6 +286,17 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Navigation("Trainer");
                 });
 
+            modelBuilder.Entity("TrainingCenterManagementSystem.Models.Payment", b =>
+                {
+                    b.HasOne("TrainingCenterManagementSystem.Models.Registration", "Registration")
+                        .WithMany("Payments")
+                        .HasForeignKey("RegistrationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Registration");
+                });
+
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Registration", b =>
                 {
                     b.HasOne("TrainingCenterManagementSystem.Models.Course", "Course")
@@ -313,6 +332,11 @@ namespace TrainingCenterManagementSystem.Migrations
                     b.Navigation("Registrations");
 
                     b.Navigation("TrainingGroups");
+                });
+
+            modelBuilder.Entity("TrainingCenterManagementSystem.Models.Registration", b =>
+                {
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("TrainingCenterManagementSystem.Models.Trainee", b =>
