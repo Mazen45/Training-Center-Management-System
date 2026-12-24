@@ -20,15 +20,19 @@ namespace TrainingCenterManagementSystem.Secretary_Forms
                 TCMSContext ctx = new TCMSContext();
                 //Show stored courses on the data grid:
                 //Courses registered by a trainee
-                courseList.DataSource = ctx.Trainees.Include(t => t.Registrations).ThenInclude(t => t.Course.Trainer)
-                    .Where(t => t.Id == traineeId).Select(c => c.Registrations.Select(c => new
+                courseList.DataSource = ctx.Trainees
+                    .Include(t => t.Registrations)
+                    .ThenInclude(r => r.Course)
+                    .ThenInclude(c => c.Trainer)
+                    .Where(t => t.Id == traineeId)
+                    .SelectMany(c => c.Registrations).Select(c => new
                     {
                         c.Course.CourseId,
                         c.Course.Title,
                         c.Course.Description,
                         c.Course.Fee,
                         TrainerName = c.Course.Trainer.Name
-                    })).ToList();
+                    }).ToList();
                     
                 //courseList.DataSource = ctx.Courses.Include(c=>c.Registrations).Where(c => c.Trainees.Any(t => t.Id == traineeId)).Select(c => new
                 //{
